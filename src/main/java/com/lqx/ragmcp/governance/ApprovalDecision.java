@@ -11,7 +11,9 @@ public record ApprovalDecision(
         int maxTopK,
         int ttlSeconds,
         OffsetDateTime expiresAt,
-        String reason) {
+        String reason,
+        int maxUses,
+        String boundSubject) {
 
     public ApprovalDecision {
         allowedTools = allowedTools == null ? List.of() : List.copyOf(allowedTools);

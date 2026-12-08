@@ -46,8 +46,12 @@ public class McpAuditService {
         }
     }
 
-    /** SHA-256[0..12] of the configured MCP token; {@code null} when unconfigured. */
+    /** SHA-256[0..12] of the authenticated caller's token; falls back to configured static token. */
     public String callerFingerprint() {
+        McpPrincipal principal = McpAuthContext.current();
+        if (principal != null && principal.tokenFingerprint() != null) {
+            return principal.tokenFingerprint();
+        }
         return McpAuth.fingerprint(properties.getAuthToken());
     }
 

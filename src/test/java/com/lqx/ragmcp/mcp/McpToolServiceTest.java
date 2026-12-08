@@ -103,7 +103,7 @@ class McpToolServiceTest {
                 0.0d, 0.0d, 0.0d, 0, 0, 0.55d, 0.63d, 8, 0.02d, true, "NONE", List.of());
         when(searchService.search(any())).thenReturn(new SearchResponse(
                 "q", LocalDate.of(2026, 11, 9), "heading", "hybrid", 1L,
-                List.of(), List.of(), false, null, null, diagnostics));
+                List.of(), false, null, null, diagnostics));
 
         McpSchema.CallToolResult result = service.searchKnowledge(Map.of(
                 "mandateId", mandateId.toString(), "query", "q"));
@@ -122,6 +122,7 @@ class McpToolServiceTest {
                 mandateId, UUID.randomUUID(), "test", List.of("search_knowledge"),
                 null, 5, "ACTIVE", OffsetDateTime.now().plusHours(1));
         when(repository.findMandateById(mandateId)).thenReturn(java.util.Optional.of(mandate));
+        when(repository.consumeMandateUse(mandateId, null)).thenReturn(1);
         return mandateId;
     }
 
@@ -134,7 +135,7 @@ class McpToolServiceTest {
                 0.40d, 0.38d, 0.02d, 2, 0, 0.55d, 0.63d, 8, 0.02d,
                 true, "NO_MATCH", List.of(0.40d, 0.38d));
         return new SearchResponse(query, LocalDate.of(2026, 11, 9), "heading", "hybrid",
-                1L, List.of(), List.of(), true, "NO_MATCH",
+                1L, List.of(), true, "NO_MATCH",
                 AnswerFallback.NO_MATCH_MESSAGE, diagnostics);
     }
 }

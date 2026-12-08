@@ -30,6 +30,9 @@ public final class MandatePolicy {
 
     public static final int MAX_TOOLS = 5;
     public static final int MAX_DOC_IDS = 50;
+    public static final int MIN_MAX_USES = 1;
+    public static final int MAX_MAX_USES = 1000;
+    public static final int DEFAULT_MAX_USES = 1;
 
     private MandatePolicy() {
     }
@@ -46,6 +49,8 @@ public final class MandatePolicy {
         List<String> allowedTools = resolveAllowedTools(workItem, request.allowedTools());
         List<UUID> allowedDocIds = resolveAllowedDocIds(workItem, request);
         int maxTopK = resolveMaxTopK(workItem, request.maxTopK());
+        int maxUses = resolveMaxUses(request.maxUses());
+        String boundSubject = normalizeReason(request.boundSubject());
 
         return new ApprovalDecision(
                 allowedTools,
@@ -53,7 +58,18 @@ public final class MandatePolicy {
                 maxTopK,
                 ttlSeconds,
                 now.plusSeconds(ttlSeconds),
-                normalizeReason(request.reason()));
+                normalizeReason(request.reason()),
+                maxUses,
+                boundSubject);
+    }
+
+    private static int resolveMaxUses(Integer rawMaxUses) {
+        int value = rawMaxUses == null ? DEFAULT_MAX_USES : rawMaxUses;
+        if (value < MIN_MAX_USES || value > MAX_MAX_USES) {
+            throw ApiException.validationField("maxUses",
+                    "maxUses 必须在 1~1000 之间");
+        }
+        return value;
     }
 
     private static int resolveTtl(Integer ttlSeconds) {

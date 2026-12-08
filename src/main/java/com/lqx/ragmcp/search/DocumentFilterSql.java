@@ -1,5 +1,7 @@
 package com.lqx.ragmcp.search;
 
+import com.lqx.ragmcp.document.DocumentRecord;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -47,6 +49,42 @@ public final class DocumentFilterSql {
             appendUuidPlaceholders(sql, args, query.docIds());
             sql.append(')');
         }
+
+        // Row-level ACL: enforce tenant isolation and visibility_scope whitelist in SQL before Top-K.
+        String effectiveTenant = (query.tenantId() == null || query.tenantId().isBlank())
+                ? DocumentRecord.DEFAULT_TENANT_ID
+                : query.tenantId();
+        sql.append(" AND d.tenant_id = ?");
+        args.add(effectiveTenant);
+
+        if (query.visibilityScopes() == null || query.visibilityScopes().isEmpty()) {
+            sql.append(" AND 'public' = ANY(d.visibility_scope)");
+        } else {
+            sql.append(" AND ('public' = ANY(d.visibility_scope) OR d.visibility_scope && ?::text[])");
+            args.add(toPgTextArrayLiteral(query.visibilityScopes()));
+        }
+    }
+
+    /** Formats a Java string list as a PostgreSQL text[] literal (e.g. {@code {"a","b"}}). */
+    public static String toPgTextArrayLiteral(List<String> values) {
+        StringBuilder sb = new StringBuilder("{");
+        for (int i = 0; i < values.size(); i++) {
+            if (i > 0) {
+                sb.append(',');
+            }
+            String v = values.get(i);
+            sb.append('"');
+            for (int j = 0; j < v.length(); j++) {
+                char c = v.charAt(j);
+                if (c == '\\' || c == '"') {
+                    sb.append('\\');
+                }
+                sb.append(c);
+            }
+            sb.append('"');
+        }
+        sb.append('}');
+        return sb.toString();
     }
 
     public static void appendUuidPlaceholders(StringBuilder sql, List<Object> args, List<UUID> ids) {

@@ -67,6 +67,7 @@ public class McpToolService {
     private static final String ERR_MANDATE_REQUIRED = "ERR-MANDATE_REQUIRED";
     private static final String ERR_MANDATE_EXPIRED = "ERR-MANDATE_EXPIRED";
     private static final String ERR_MANDATE_SCOPE = "ERR-MANDATE_SCOPE";
+    private static final String ERR_MANDATE_REPLAY = "ERR-MANDATE_REPLAY";
 
     private final WorkItemRepository workItemRepository;
     private final SearchService searchService;
@@ -136,12 +137,13 @@ public class McpToolService {
             validateAsOf(asOf);
         }
         boolean includeSuperseded = optionalBoolean(arguments, "includeSuperseded", false);
-        boolean detectConflicts = optionalBoolean(arguments, "detectConflicts", false);
         String chunkStrategy = optionalString(arguments, "chunkStrategy");
         ChunkStrategy chunkStrategyValue = chunkStrategy == null
                 ? ChunkStrategy.HEADING
                 : ChunkStrategy.from(chunkStrategy).orElseThrow(
                         () -> invalidParams("chunkStrategy 只允许 fixed / heading"));
+
+        consumeMandate(mandate);
 
         // allowedDocIds == [] means "no document": do not call retrieval at all. Returning an
         // empty result is the least surprising shape and cannot leak any document. It also
@@ -149,8 +151,12 @@ public class McpToolService {
         if (mandate.allowedDocIds() != null && mandate.allowedDocIds().isEmpty()) {
             return successResult(searchBody(List.of(), true, AbstainReason.NO_MATCH.name(),
                     answerFallback.fallback(null, AbstainReason.NO_MATCH),
-                    AbstainDiagnostics.emptyNoMatch()));
+                    AbstainDiagnostics.emptyNoMatch(), false, null));
         }
+
+        McpPrincipal principal = McpAuthContext.current();
+        String tenantId = principal == null ? null : principal.tenantId();
+        List<String> visibilityScopes = principal == null ? null : principal.visibilityScopes();
 
         SearchRequest request = new SearchRequest(
                 query,
@@ -161,7 +167,8 @@ public class McpToolService {
                 includeSuperseded,
                 chunkStrategyValue.dbValue(),
                 null,
-                detectConflicts);
+                tenantId,
+                visibilityScopes);
 
         SearchResponse response = searchService.search(request);
         List<SearchResultItem> results = response.results() == null
@@ -192,23 +199,25 @@ public class McpToolService {
         }
 
         return successResult(searchBody(results, abstained, abstained ? reason.name() : null,
-                message, diagnostics));
+                message, diagnostics, response.degraded(), response.degradedReason()));
     }
 
     private Map<String, Object> searchBody(List<SearchResultItem> results,
                                            boolean abstained,
                                            String abstainReason,
                                            String message,
-                                           AbstainDiagnostics diagnostics) {
+                                           AbstainDiagnostics diagnostics,
+                                           boolean degraded,
+                                           String degradedReason) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("results", results);
-        // P0 ignores detectConflicts (docs/02-api-contract.md 3.2); always return an empty array.
-        body.put("conflicts", List.of());
         // Phase 7 additive fields. They are present on both abstained and normal responses.
         body.put("abstained", abstained);
         body.put("abstainReason", abstainReason);
         body.put("message", message);
         body.put("diagnostics", diagnostics);
+        body.put("degraded", degraded);
+        body.put("degradedReason", degradedReason);
         return body;
     }
 
@@ -235,8 +244,11 @@ public class McpToolService {
             throw new McpToolError(ERR_MANDATE_SCOPE, "docId 不在 mandate 允许的文档范围内");
         }
 
+        consumeMandate(mandate);
+
         DocumentDetail detail = documentService.detail(docId);
         DocumentRecord document = detail.document();
+        enforceDocumentAcl(document);
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("docId", document.id().toString());
         body.put("docKey", document.docKey());
@@ -267,7 +279,45 @@ public class McpToolService {
         if (!MandatePolicy.allowsTool(mandate, tool)) {
             throw new McpToolError(ERR_MANDATE_SCOPE, "工具 " + tool + " 不在 mandate 允许范围内");
         }
+        String callerSubject = currentSubject();
+        if (mandate.boundSubject() != null && !mandate.boundSubject().equals(callerSubject)) {
+            throw new McpToolError(ERR_MANDATE_SCOPE, "调用方主体与 mandate 绑定主体不匹配");
+        }
         return mandate;
+    }
+
+    private void consumeMandate(MandateRecord mandate) {
+        int updated = workItemRepository.consumeMandateUse(mandate.id(), currentSubject());
+        if (updated != 1) {
+            throw new McpToolError(ERR_MANDATE_REPLAY,
+                    "mandate 已达使用次数上限或已失效，禁止重放");
+        }
+    }
+
+    private static String currentSubject() {
+        McpPrincipal principal = McpAuthContext.current();
+        return principal == null ? null : principal.subject();
+    }
+
+    private static void enforceDocumentAcl(DocumentRecord document) {
+        McpPrincipal principal = McpAuthContext.current();
+        String callerTenant = (principal == null || principal.tenantId() == null || principal.tenantId().isBlank())
+                ? DocumentRecord.DEFAULT_TENANT_ID
+                : principal.tenantId();
+        if (!callerTenant.equals(document.tenantId())) {
+            throw new McpToolError(ERR_MANDATE_SCOPE, "无权访问其他租户的文档");
+        }
+        List<String> docScopes = document.visibilityScope();
+        if (docScopes.contains(DocumentRecord.PUBLIC_SCOPE)) {
+            return;
+        }
+        List<String> callerScopes = principal == null || principal.visibilityScopes() == null
+                ? List.of()
+                : principal.visibilityScopes();
+        boolean permitted = callerScopes.stream().anyMatch(docScopes::contains);
+        if (!permitted) {
+            throw new McpToolError(ERR_MANDATE_SCOPE, "无权访问该可见性范围的文档");
+        }
     }
 
     /**

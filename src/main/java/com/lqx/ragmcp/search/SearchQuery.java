@@ -16,5 +16,20 @@ public record SearchQuery(
         boolean includeSuperseded,
         SearchVersionMode versionMode,
         ChunkStrategy chunkStrategy,
-        SearchStrategy strategy) {
+        SearchStrategy strategy,
+        String tenantId,
+        List<String> visibilityScopes) {
+
+    public SearchQuery(String query,
+                       int topK,
+                       List<UUID> docIds,
+                       String version,
+                       LocalDate asOf,
+                       boolean includeSuperseded,
+                       SearchVersionMode versionMode,
+                       ChunkStrategy chunkStrategy,
+                       SearchStrategy strategy) {
+        this(query, topK, docIds, version, asOf, includeSuperseded,
+                versionMode, chunkStrategy, strategy, null, null);
+    }
 }

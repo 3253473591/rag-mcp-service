@@ -72,7 +72,6 @@ public class McpToolRegistration {
         properties.put("includeSuperseded", Map.of("type", "boolean", "default", false));
         properties.put("chunkStrategy", Map.of(
                 "type", "string", "enum", List.of("fixed", "heading"), "default", "heading"));
-        properties.put("detectConflicts", Map.of("type", "boolean", "default", false));
         return new McpSchema.JsonSchema(
                 "object", properties, List.of("mandateId", "query"), false, Map.of(), Map.of());
     }

@@ -53,11 +53,12 @@ export interface SearchResponse {
   strategy: string
   tookMs: number
   results: SearchResultItem[]
-  conflicts: unknown[]
   abstained: boolean
   abstainReason: string | null
   message: string | null
   diagnostics: AbstainDiagnostics | null
+  degraded: boolean
+  degradedReason: string | null
 }
 
 export interface DocumentSummary {

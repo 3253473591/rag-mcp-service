@@ -27,7 +27,10 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
+import java.util.Enumeration;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -58,6 +61,7 @@ public class McpAuthFilter extends OncePerRequestFilter {
     private final McpProperties properties;
     private final ObjectMapper objectMapper;
     private final McpAuditService auditService;
+    private final McpJwtVerifier jwtVerifier;
     private final String endpoint;
 
     public McpAuthFilter(McpProperties properties,
@@ -68,6 +72,7 @@ public class McpAuthFilter extends OncePerRequestFilter {
         this.properties = properties;
         this.objectMapper = objectMapper;
         this.auditService = auditService;
+        this.jwtVerifier = new McpJwtVerifier(objectMapper);
         this.endpoint = normalizeEndpoint(endpoint);
     }
 
@@ -81,23 +86,79 @@ public class McpAuthFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
         String suppliedToken = McpAuth.tokenFromHeader(request.getHeader(McpAuth.HEADER));
-        if (!McpAuth.matches(properties.getAuthToken(), suppliedToken)) {
-            writeUnauthorized(response);
+        McpPrincipal principal = authenticate(suppliedToken, response);
+        if (principal == null) {
             return;
         }
 
-        if (!"POST".equalsIgnoreCase(request.getMethod())) {
-            filterChain.doFilter(request, response);
-            return;
+        McpAuthContext.set(principal);
+        try {
+            if (!"POST".equalsIgnoreCase(request.getMethod())) {
+                filterChain.doFilter(new TokenStrippingRequest(request), response);
+                return;
+            }
+
+            byte[] body = request.getInputStream().readAllBytes();
+            HttpServletRequest wrapped = new CachedBodyRequest(request, body);
+            if (body.length > 0 && body.length <= MAX_GUARD_BODY_BYTES
+                    && rejectUnknownTool(body, response)) {
+                return;
+            }
+            filterChain.doFilter(wrapped, response);
+        } finally {
+            McpAuthContext.clear();
+        }
+    }
+
+    private McpPrincipal authenticate(String suppliedToken, HttpServletResponse response) throws IOException {
+        if (suppliedToken == null || suppliedToken.isBlank()) {
+            writeUnauthorized(response, "MCP token 缺失或错误");
+            return null;
         }
 
-        byte[] body = request.getInputStream().readAllBytes();
-        HttpServletRequest wrapped = new CachedBodyRequest(request, body);
-        if (body.length > 0 && body.length <= MAX_GUARD_BODY_BYTES
-                && rejectUnknownTool(body, response)) {
-            return;
+        boolean jwtConfigured = properties.getJwtSecret() != null && !properties.getJwtSecret().isBlank();
+        boolean staticConfigured = properties.isAllowStaticToken()
+                && properties.getAuthToken() != null && !properties.getAuthToken().isBlank();
+
+        if (!jwtConfigured && !staticConfigured) {
+            writeUnauthorized(response, "MCP token 缺失或错误");
+            return null;
         }
-        filterChain.doFilter(wrapped, response);
+
+        // If a JWT is supplied (or static tokens are disabled), strictly verify JWT without fallback.
+        if (McpJwtVerifier.looksLikeJwt(suppliedToken) || !staticConfigured) {
+            if (!jwtConfigured) {
+                writeUnauthorized(response, "MCP token 缺失或错误");
+                return null;
+            }
+            McpJwtVerifier.VerificationResult result = jwtVerifier.verify(
+                    suppliedToken,
+                    properties.getJwtSecret(),
+                    properties.getJwtAudience(),
+                    properties.getJwtIssuer(),
+                    properties.getJwtClockSkewSeconds());
+            if (result.status() == McpJwtVerifier.VerificationResult.Status.OK) {
+                return result.principal();
+            }
+            if (result.status() == McpJwtVerifier.VerificationResult.Status.FORBIDDEN) {
+                writeForbidden(response, result.message());
+                return null;
+            }
+            writeUnauthorized(response, result.message());
+            return null;
+        }
+
+        if (McpAuth.matches(properties.getAuthToken(), suppliedToken)) {
+            return new McpPrincipal(
+                    "static-dev",
+                    null,
+                    null,
+                    McpAuth.fingerprint(suppliedToken),
+                    false);
+        }
+
+        writeUnauthorized(response, "MCP token 缺失或错误");
+        return null;
     }
 
     /** @return true when the request was answered with a JSON-RPC error. */
@@ -173,11 +234,20 @@ public class McpAuthFilter extends OncePerRequestFilter {
         }
     }
 
-    private void writeUnauthorized(HttpServletResponse response) throws IOException {
+    private void writeUnauthorized(HttpServletResponse response, String message) throws IOException {
         response.setHeader("WWW-Authenticate", "Bearer realm=\"mcp\"");
         ApiError error = ApiError.of(ErrorCode.MCP_UNAUTHORIZED,
-                "MCP token 缺失或错误", currentTraceId(), null);
+                message == null || message.isBlank() ? "MCP token 缺失或错误" : message,
+                currentTraceId(), null);
         writeJson(response, HttpServletResponse.SC_UNAUTHORIZED, error);
+    }
+
+    private void writeForbidden(HttpServletResponse response, String message) throws IOException {
+        response.setHeader("WWW-Authenticate", "Bearer realm=\"mcp\", error=\"insufficient_scope\"");
+        ApiError error = ApiError.of(ErrorCode.MCP_FORBIDDEN,
+                message == null || message.isBlank() ? "MCP 权限不足" : message,
+                currentTraceId(), null);
+        writeJson(response, HttpServletResponse.SC_FORBIDDEN, error);
     }
 
     private void writeJson(HttpServletResponse response, int status, Object body) throws IOException {
@@ -214,8 +284,43 @@ public class McpAuthFilter extends OncePerRequestFilter {
         return path;
     }
 
-    /** Buffers the request body so the MCP transport can still read it after the guard. */
-    private static final class CachedBodyRequest extends HttpServletRequestWrapper {
+    /**
+     * Strips the incoming {@code Authorization} header so downstream handlers cannot accidentally
+     * read or forward (pass through) the upstream bearer token.
+     */
+    private static class TokenStrippingRequest extends HttpServletRequestWrapper {
+
+        private TokenStrippingRequest(HttpServletRequest request) {
+            super(request);
+        }
+
+        @Override
+        public String getHeader(String name) {
+            if (McpAuth.HEADER.equalsIgnoreCase(name)) {
+                return null;
+            }
+            return super.getHeader(name);
+        }
+
+        @Override
+        public Enumeration<String> getHeaders(String name) {
+            if (McpAuth.HEADER.equalsIgnoreCase(name)) {
+                return Collections.emptyEnumeration();
+            }
+            return super.getHeaders(name);
+        }
+
+        @Override
+        public Enumeration<String> getHeaderNames() {
+            List<String> names = Collections.list(super.getHeaderNames()).stream()
+                    .filter(name -> !McpAuth.HEADER.equalsIgnoreCase(name))
+                    .toList();
+            return Collections.enumeration(names);
+        }
+    }
+
+    /** Buffers the request body and strips Authorization so the MCP transport cannot pass through the token. */
+    private static final class CachedBodyRequest extends TokenStrippingRequest {
 
         private final byte[] body;
 

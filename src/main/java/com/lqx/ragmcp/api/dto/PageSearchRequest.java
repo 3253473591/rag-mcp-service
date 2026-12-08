@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * POST /api/v1/pages/search request body. Deliberately a subset of {@link SearchRequest}: the
- * page route is vector-only, so {@code strategy} / {@code chunkStrategy} / {@code detectConflicts}
+ * page route is vector-only, so {@code strategy} / {@code chunkStrategy}
  * do not apply. Validation and defaults are delegated to {@code SearchRequestValidator}, so the
  * error codes are the same as POST /api/v1/search.
  *

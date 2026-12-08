@@ -40,6 +40,22 @@ public class SearchProperties {
      */
     private boolean hnswIterativeScan = true;
 
+    /**
+     * Independent timeout (ms) for the vector branch in concurrent hybrid search. When exceeded
+     * (or when embedding fails), hybrid search automatically degrades to the keyword branch and
+     * marks {@code degraded=true} instead of failing with 503/504.
+     */
+    private long vectorTimeoutMs = 1500L;
+
+    /** Independent timeout (ms) for the keyword branch in concurrent hybrid search. */
+    private long keywordTimeoutMs = 2000L;
+
+    /** Whether hybrid search degrades to keyword-only when the vector branch times out or fails. */
+    private boolean vectorFallbackEnabled = true;
+
+    /** Bounded thread pool size for concurrent vector/keyword search routes. */
+    private int asyncPoolSize = 8;
+
     /** Phase 7 score-based abstention guard ({@code app.search.abstain.*}). */
     private AbstainProperties abstain = new AbstainProperties();
 
@@ -92,6 +108,38 @@ public class SearchProperties {
 
     public void setHnswIterativeScan(boolean hnswIterativeScan) {
         this.hnswIterativeScan = hnswIterativeScan;
+    }
+
+    public long getVectorTimeoutMs() {
+        return vectorTimeoutMs;
+    }
+
+    public void setVectorTimeoutMs(long vectorTimeoutMs) {
+        this.vectorTimeoutMs = Math.max(1L, vectorTimeoutMs);
+    }
+
+    public long getKeywordTimeoutMs() {
+        return keywordTimeoutMs;
+    }
+
+    public void setKeywordTimeoutMs(long keywordTimeoutMs) {
+        this.keywordTimeoutMs = Math.max(1L, keywordTimeoutMs);
+    }
+
+    public boolean isVectorFallbackEnabled() {
+        return vectorFallbackEnabled;
+    }
+
+    public void setVectorFallbackEnabled(boolean vectorFallbackEnabled) {
+        this.vectorFallbackEnabled = vectorFallbackEnabled;
+    }
+
+    public int getAsyncPoolSize() {
+        return asyncPoolSize;
+    }
+
+    public void setAsyncPoolSize(int asyncPoolSize) {
+        this.asyncPoolSize = Math.max(2, asyncPoolSize);
     }
 
     public AbstainProperties getAbstain() {

@@ -48,6 +48,9 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 @TestPropertySource(properties = {
         "spring.ai.mcp.server.enabled=true",
         "app.mcp.auth-token=test-mcp-token",
+        "app.mcp.allow-static-token=true",
+        "app.mcp.jwt-secret=test-jwt-secret-key-2026-for-integration",
+        "app.mcp.jwt-audience=rag-mcp-service",
         "app.admin.token=test-admin-token"
 })
 @Import({FakeEmbeddingConfig.class, McpTestToolsConfig.class})
@@ -273,7 +276,7 @@ class McpIntegrationTest {
                     "mandateId", emptyScope.mandateId().toString(),
                     "query", "高血压")));
             assertThat(body.get("results")).isEmpty();
-            assertThat(body.get("conflicts")).isEmpty();
+            assertThat(body.has("conflicts")).isFalse();
 
             assertToolError(callGetDocument(client, Map.of(
                     "mandateId", emptyScope.mandateId().toString(),
@@ -485,6 +488,135 @@ class McpIntegrationTest {
     }
 
     // ---------------------------------------------------------------------------------------
+    // JWT aud/exp enforcement, SQL row-level ACL and mandate anti-replay adversarial tests
+    // ---------------------------------------------------------------------------------------
+
+    @Test
+    void jwtWrongAudienceReturns403AndExpiredReturns401() throws Exception {
+        String secret = "test-jwt-secret-key-2026-for-integration";
+        long futureExp = OffsetDateTime.now().plusMinutes(10).toEpochSecond();
+        long pastExp = OffsetDateTime.now().minusMinutes(10).toEpochSecond();
+
+        String wrongAudJwt = com.lqx.ragmcp.mcp.McpJwtVerifier.signHs256(Map.of(
+                "sub", "agent-rogue",
+                "aud", "wrong-audience",
+                "exp", futureExp), secret, objectMapper);
+        HttpResponse<String> wrongAudResp = postRaw(initializeBody(), "Bearer " + wrongAudJwt);
+        assertThat(wrongAudResp.statusCode()).isEqualTo(403);
+        assertThat(objectMapper.readTree(wrongAudResp.body()).get("code").asText())
+                .isEqualTo("ERR-MCP_FORBIDDEN");
+
+        String expiredJwt = com.lqx.ragmcp.mcp.McpJwtVerifier.signHs256(Map.of(
+                "sub", "agent-expired",
+                "aud", "rag-mcp-service",
+                "exp", pastExp), secret, objectMapper);
+        HttpResponse<String> expiredResp = postRaw(initializeBody(), "Bearer " + expiredJwt);
+        assertThat(expiredResp.statusCode()).isEqualTo(401);
+        assertUnauthorizedBody(expiredResp);
+    }
+
+    @Test
+    void jwtAclBlocksCrossTenantAndCrossDepartmentAccessAndPreventsMandateReplay() {
+        String secret = "test-jwt-secret-key-2026-for-integration";
+        long futureExp = OffsetDateTime.now().plusMinutes(10).toEpochSecond();
+
+        UUID financeDoc = insertDocumentWithAcl("fin-secret", "财务内控机密", "2026", "ACTIVE",
+                LocalDate.of(2025, 1, 1), "tenant-acme", "{\"dept:finance\"}");
+        String queryText = "财务预算审批红线：超过 50 万元需 CFO 签字。";
+        insertChunk(financeDoc, "heading", 0, queryText,
+                "2.1", "第二章 > 2.1", 1);
+
+        MandateFixture singleUse = createMandate(
+                List.of("search_knowledge"), null, 5,
+                OffsetDateTime.now().plusHours(1), "ACTIVE", 1, "agent-alice");
+        MandateFixture financeMandate = createMandate(
+                List.of("search_knowledge"), null, 5,
+                OffsetDateTime.now().plusHours(1), "ACTIVE", 1, "agent-finance");
+
+        // 1) Wrong tenant/dept JWT: even with valid mandate, SQL row-level ACL returns 0 results
+        String hrJwt = com.lqx.ragmcp.mcp.McpJwtVerifier.signHs256(Map.of(
+                "sub", "agent-alice",
+                "aud", "rag-mcp-service",
+                "exp", futureExp,
+                "tenant_id", "tenant-acme",
+                "visibility_scopes", List.of("dept:hr")), secret, objectMapper);
+        try (McpSyncClient hrClient = newJwtClient(hrJwt)) {
+            hrClient.initialize();
+            JsonNode first = successBody(callSearch(hrClient, Map.of(
+                    "mandateId", singleUse.mandateId().toString(),
+                    "query", queryText)));
+            assertThat(first.get("results")).isEmpty();
+
+            // 2) Replaying the same single-use mandateId is blocked with ERR-MANDATE_REPLAY
+            assertToolError(callSearch(hrClient, Map.of(
+                    "mandateId", singleUse.mandateId().toString(),
+                    "query", queryText)), "ERR-MANDATE_REPLAY");
+        }
+
+        // 3) Subject-bound mandate rejected when called by a different JWT subject
+        String bobJwt = com.lqx.ragmcp.mcp.McpJwtVerifier.signHs256(Map.of(
+                "sub", "agent-bob",
+                "aud", "rag-mcp-service",
+                "exp", futureExp,
+                "tenant_id", "tenant-acme",
+                "visibility_scopes", List.of("dept:finance")), secret, objectMapper);
+        try (McpSyncClient bobClient = newJwtClient(bobJwt)) {
+            bobClient.initialize();
+            assertToolError(callSearch(bobClient, Map.of(
+                    "mandateId", financeMandate.mandateId().toString(),
+                    "query", queryText)), "ERR-MANDATE_SCOPE");
+        }
+
+        // 4) Authorized finance caller with matching subject retrieves the document
+        String financeJwt = com.lqx.ragmcp.mcp.McpJwtVerifier.signHs256(Map.of(
+                "sub", "agent-finance",
+                "aud", "rag-mcp-service",
+                "exp", futureExp,
+                "tenant_id", "tenant-acme",
+                "visibility_scopes", List.of("dept:finance")), secret, objectMapper);
+        try (McpSyncClient financeClient = newJwtClient(financeJwt)) {
+            financeClient.initialize();
+            JsonNode ok = successBody(callSearch(financeClient, Map.of(
+                    "mandateId", financeMandate.mandateId().toString(),
+                    "query", queryText)));
+            assertThat(ok.get("results")).hasSize(1);
+            assertThat(ok.get("results").get(0).get("docId").asText()).isEqualTo(financeDoc.toString());
+        }
+    }
+
+    private McpSyncClient newJwtClient(String jwt) {
+        HttpClientStreamableHttpTransport transport = HttpClientStreamableHttpTransport
+                .builder("http://127.0.0.1:" + port)
+                .endpoint("/mcp")
+                .customizeRequest(request -> request.header("Authorization", "Bearer " + jwt))
+                .build();
+        return McpClient.sync(transport)
+                .requestTimeout(Duration.ofSeconds(30))
+                .initializationTimeout(Duration.ofSeconds(30))
+                .clientInfo(new McpSchema.Implementation("jwt-test-client", "1.0.0"))
+                .build();
+    }
+
+    private UUID insertDocumentWithAcl(String docKey, String title, String version, String status,
+                                       LocalDate effectiveFrom, String tenantId,
+                                       String visibilityScopePgArray) {
+        UUID id = UUID.randomUUID();
+        String checksum = String.format("%064x", CHECKSUM.incrementAndGet());
+        jdbc.update("""
+                        INSERT INTO kb_document
+                          (id, doc_key, title, source_type, source_uri, checksum, version,
+                           embedding_model, effective_from, effective_to, status, metadata,
+                           tenant_id, visibility_scope)
+                        VALUES
+                          (?::uuid, ?, ?, 'MD', ?, ?, ?, 'bge-m3', ?::date, NULL, ?, '{}'::jsonb,
+                           ?, ?::text[])
+                        """,
+                id.toString(), docKey, title, "upload://" + docKey + ".md", checksum, version,
+                effectiveFrom.toString(), status, tenantId, visibilityScopePgArray);
+        return id;
+    }
+
+    // ---------------------------------------------------------------------------------------
     // Tools and helpers
     // ---------------------------------------------------------------------------------------
 
@@ -642,6 +774,12 @@ class McpIntegrationTest {
 
     private MandateFixture createMandate(List<String> allowedTools, List<UUID> allowedDocIds,
                                          int maxTopK, OffsetDateTime expiresAt, String status) {
+        return createMandate(allowedTools, allowedDocIds, maxTopK, expiresAt, status, 1, null);
+    }
+
+    private MandateFixture createMandate(List<String> allowedTools, List<UUID> allowedDocIds,
+                                         int maxTopK, OffsetDateTime expiresAt, String status,
+                                         int maxUses, String boundSubject) {
         UUID workItemId = UUID.randomUUID();
         UUID mandateId = UUID.randomUUID();
         String toolsJson = toJson(allowedTools);
@@ -660,12 +798,12 @@ class McpIntegrationTest {
         jdbc.update("""
                         INSERT INTO mandate
                           (id, work_item_id, requester, allowed_tools, allowed_doc_ids,
-                           max_top_k, status, expires_at)
+                           max_top_k, status, expires_at, max_uses, use_count, bound_subject)
                         VALUES
-                          (?::uuid, ?::uuid, 'phase5-test', ?::jsonb, ?::jsonb, ?, ?, ?::timestamptz)
+                          (?::uuid, ?::uuid, 'phase5-test', ?::jsonb, ?::jsonb, ?, ?, ?::timestamptz, ?, 0, ?)
                         """,
                 mandateId.toString(), workItemId.toString(), toolsJson, docIdsJson,
-                maxTopK, status, expiresAt.toString());
+                maxTopK, status, expiresAt.toString(), maxUses, boundSubject);
         return new MandateFixture(workItemId, mandateId);
     }
 

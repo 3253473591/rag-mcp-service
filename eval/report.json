@@ -1,9 +1,9 @@
 {
-    "timestamp":  "2026-11-10T14:00:56.1728011+08:00",
+    "timestamp":  "2026-12-08T17:37:43.4658669+08:00",
     "dataset":  "eval/qa.jsonl",
     "datasetSha256":  "1487e261b728debd22a876d31016f376efeb40932d8888d45d2d15b91a15af4c",
-    "gitCommit":  "8a2228e9ca5fd744246a5f876950da08539abdcb",
-    "gitDirty":  false,
+    "gitCommit":  "89c61290ab8f7ff74da5280b587f955dcf1c824b",
+    "gitDirty":  true,
     "embedding":  "bge-m3",
     "embeddingDimension":  1024,
     "topK":  5,
@@ -23,17 +23,17 @@
                            "answerableErrors":  0,
                            "unanswerableAnswered":  5,
                            "unanswerableErrors":  0,
-                           "hit1":  25,
+                           "hit1":  24,
                            "hit3":  26,
-                           "hit5":  27,
-                           "hitAt1":  0.7143,
+                           "hit5":  26,
+                           "hitAt1":  0.6857,
                            "hitAt3":  0.7429,
-                           "hitAt5":  0.7714,
-                           "mrr":  0.7343,
-                           "p50Ms":  20,
-                           "p95Ms":  26,
-                           "clientP50Ms":  24.04,
-                           "clientP95Ms":  30.92,
+                           "hitAt5":  0.7429,
+                           "mrr":  0.7143,
+                           "p50Ms":  1504,
+                           "p95Ms":  3522,
+                           "clientP50Ms":  1507.97,
+                           "clientP95Ms":  3525.77,
                            "errors":  0,
                            "answeredCount":  35,
                            "unansweredCount":  5,
@@ -59,10 +59,10 @@
                            "hitAt3":  0.9429,
                            "hitAt5":  0.9714,
                            "mrr":  0.8819,
-                           "p50Ms":  25,
-                           "p95Ms":  30,
-                           "clientP50Ms":  29.38,
-                           "clientP95Ms":  34.34,
+                           "p50Ms":  20,
+                           "p95Ms":  52,
+                           "clientP50Ms":  23.06,
+                           "clientP95Ms":  55.11,
                            "errors":  0,
                            "answeredCount":  35,
                            "unansweredCount":  5,
@@ -82,16 +82,16 @@
                         "id":  "Q01",
                         "answerable":  true,
                         "rank":  1,
-                        "results":  5,
+                        "results":  3,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  24.87,
-                        "serverMs":  19,
+                        "latencyMs":  1513.52,
+                        "serverMs":  1509,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.75309999268657613,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -114,9 +114,9 @@
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
                                                "clauseId":  "4.1.1.1",
-                                               "pageNo":  3,
+                                               "pageNo":  2,
                                                "pageEnd":  3,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.1  血压测量 \u003e 4.1.1  诊室血压测量 \u003e 4.1.1.1  测量仪器 \u003e 第3页"
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.1  血压测量 \u003e 4.1.1  诊室血压测量 \u003e 4.1.1.1  测量仪器 \u003e 第2页"
                                            }
                                        ]
                     },
@@ -125,16 +125,16 @@
                         "id":  "Q02",
                         "answerable":  true,
                         "rank":  1,
-                        "results":  5,
+                        "results":  2,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  25.06,
-                        "serverMs":  20,
+                        "latencyMs":  1507.15,
+                        "serverMs":  1503,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.72128692415405227,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -152,14 +152,6 @@
                                                "pageNo":  4,
                                                "pageEnd":  4,
                                                "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "4.2.2",
-                                               "pageNo":  4,
-                                               "pageEnd":  4,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.2  诊断流程 \u003e 第4页"
                                            }
                                        ]
                     },
@@ -168,16 +160,16 @@
                         "id":  "Q03",
                         "answerable":  true,
                         "rank":  1,
-                        "results":  5,
+                        "results":  2,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  24,
-                        "serverMs":  20,
+                        "latencyMs":  1511.36,
+                        "serverMs":  1508,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.743441651931904,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -195,14 +187,6 @@
                                                "pageNo":  4,
                                                "pageEnd":  4,
                                                "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "4.2.3",
-                                               "pageNo":  4,
-                                               "pageEnd":  4,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.3  血压分类 \u003e 第4页"
                                            }
                                        ]
                     },
@@ -214,13 +198,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  27.45,
-                        "serverMs":  23,
+                        "latencyMs":  1511.61,
+                        "serverMs":  1508,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.72389877464800489,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.2  诊断流程 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -242,10 +226,10 @@
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "4.2.3",
-                                               "pageNo":  4,
-                                               "pageEnd":  4,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.3  血压分类 \u003e 第4页"
+                                               "clauseId":  "4.1.1.1",
+                                               "pageNo":  3,
+                                               "pageEnd":  3,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.1  血压测量 \u003e 4.1.1  诊室血压测量 \u003e 4.1.1.1  测量仪器 \u003e 第3页"
                                            }
                                        ]
                     },
@@ -254,16 +238,16 @@
                         "id":  "Q05",
                         "answerable":  true,
                         "rank":  0,
-                        "results":  5,
+                        "results":  3,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  30.92,
-                        "serverMs":  27,
+                        "latencyMs":  1508.1,
+                        "serverMs":  1504,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.68730218713231883,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.3  血压分类 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -297,16 +281,16 @@
                         "id":  "Q06",
                         "answerable":  true,
                         "rank":  1,
-                        "results":  5,
+                        "results":  4,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  23.57,
-                        "serverMs":  19,
+                        "latencyMs":  3522.44,
+                        "serverMs":  3518,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.7071698976463211,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.3  血压分类 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -320,18 +304,18 @@
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "4.2.1",
-                                               "pageNo":  4,
-                                               "pageEnd":  4,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页"
+                                               "clauseId":  "10.2",
+                                               "pageNo":  15,
+                                               "pageEnd":  15,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 10  健康教育 \u003e 10.2  教育内容 \u003e 第15页"
                                            },
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "4.1.1.2",
-                                               "pageNo":  3,
-                                               "pageEnd":  3,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.1  血压测量 \u003e 4.1.1  诊室血压测量 \u003e 4.1.1.2  测量方法 \u003e 第3页"
+                                               "clauseId":  "4.2.1",
+                                               "pageNo":  4,
+                                               "pageEnd":  4,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页"
                                            }
                                        ]
                     },
@@ -339,17 +323,17 @@
                         "chunkStrategy":  "fixed",
                         "id":  "Q07",
                         "answerable":  true,
-                        "rank":  5,
-                        "results":  5,
+                        "rank":  0,
+                        "results":  3,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  21.92,
-                        "serverMs":  18,
+                        "latencyMs":  3532.64,
+                        "serverMs":  3529,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.66028964405490509,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.3  初诊评估 \u003e 第5页",
                         "topResults":  [
                                            {
@@ -363,10 +347,10 @@
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "5.4.3.1",
-                                               "pageNo":  8,
-                                               "pageEnd":  8,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.3  药物治疗方案 \u003e 5.4.3.1  \u003c80 岁、无合并症的高血压药物治疗方案 \u003e 第8页"
+                                               "clauseId":  "4.3",
+                                               "pageNo":  4,
+                                               "pageEnd":  5,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.3  初诊评估 \u003e 第4页"
                                            },
                                            {
                                                "docKey":  "hypertension-guideline",
@@ -386,13 +370,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  24.83,
-                        "serverMs":  21,
+                        "latencyMs":  3525.77,
+                        "serverMs":  3522,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.72847921682403416,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.1  治疗原则 \u003e 第5页",
                         "topResults":  [
                                            {
@@ -406,18 +390,18 @@
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "5.3",
-                                               "pageNo":  5,
-                                               "pageEnd":  5,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.3  生活方式干预 \u003e 第5页"
+                                               "clauseId":  "9.1",
+                                               "pageNo":  13,
+                                               "pageEnd":  13,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 9  筛查与预防 \u003e 9.1  筛查方式 \u003e 第13页"
                                            },
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "5.1",
-                                               "pageNo":  5,
-                                               "pageEnd":  5,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.1  治疗原则 \u003e 第5页"
+                                               "clauseId":  "5.5",
+                                               "pageNo":  10,
+                                               "pageEnd":  10,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.5  综合干预管理 \u003e 第10页"
                                            }
                                        ]
                     },
@@ -429,13 +413,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  29.93,
-                        "serverMs":  26,
+                        "latencyMs":  3151.02,
+                        "serverMs":  3147,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.73233056068420932,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.3  生活方式干预 \u003e 第5页",
                         "topResults":  [
                                            {
@@ -449,18 +433,18 @@
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "5.1",
-                                               "pageNo":  5,
-                                               "pageEnd":  5,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.1  治疗原则 \u003e 第5页"
+                                               "clauseId":  "5.4.7",
+                                               "pageNo":  9,
+                                               "pageEnd":  10,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.7  特殊情况的处理 \u003e 第9页"
                                            },
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "10.2",
-                                               "pageNo":  13,
-                                               "pageEnd":  14,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 10  健康教育 \u003e 10.2  教育内容 \u003e 第13页"
+                                               "clauseId":  "5.4.1",
+                                               "pageNo":  6,
+                                               "pageEnd":  6,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.1  启动药物治疗时机 \u003e 第6页"
                                            }
                                        ]
                     },
@@ -469,16 +453,16 @@
                         "id":  "Q10",
                         "answerable":  true,
                         "rank":  1,
-                        "results":  5,
+                        "results":  1,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  24.49,
-                        "serverMs":  20,
+                        "latencyMs":  1504.35,
+                        "serverMs":  1500,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.74391563818576467,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.1  启动药物治疗时机 \u003e 第6页",
                         "topResults":  [
                                            {
@@ -488,22 +472,6 @@
                                                "pageNo":  6,
                                                "pageEnd":  6,
                                                "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.1  启动药物治疗时机 \u003e 第6页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "5.4.3.1",
-                                               "pageNo":  8,
-                                               "pageEnd":  8,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.3  药物治疗方案 \u003e 5.4.3.1  \u003c80 岁、无合并症的高血压药物治疗方案 \u003e 第8页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "5.4.3.1",
-                                               "pageNo":  8,
-                                               "pageEnd":  8,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.3  药物治疗方案 \u003e 5.4.3.1  \u003c80 岁、无合并症的高血压药物治疗方案 \u003e 第8页"
                                            }
                                        ]
                     },
@@ -511,26 +479,26 @@
                         "chunkStrategy":  "fixed",
                         "id":  "Q11",
                         "answerable":  true,
-                        "rank":  0,
-                        "results":  5,
+                        "rank":  1,
+                        "results":  3,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  22.6,
-                        "serverMs":  19,
+                        "latencyMs":  1521.47,
+                        "serverMs":  1517,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.74304179805767523,
-                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 1  基层高血压管理基本要求 \u003e 1.3  保障基本药物 \u003e 第2页",
+                        "topScore":  0,
+                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.2  降压药物选择 \u003e 第6页",
                         "topResults":  [
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "1.3",
-                                               "pageNo":  2,
-                                               "pageEnd":  2,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 1  基层高血压管理基本要求 \u003e 1.3  保障基本药物 \u003e 第2页"
+                                               "clauseId":  "5.4.2",
+                                               "pageNo":  6,
+                                               "pageEnd":  6,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.2  降压药物选择 \u003e 第6页"
                                            },
                                            {
                                                "docKey":  "hypertension-guideline",
@@ -554,19 +522,27 @@
                         "chunkStrategy":  "fixed",
                         "id":  "Q12",
                         "answerable":  true,
-                        "rank":  1,
+                        "rank":  2,
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  24.04,
-                        "serverMs":  20,
+                        "latencyMs":  1522.07,
+                        "serverMs":  1518,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.7745012564962,
-                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.3  药物治疗方案 \u003e 5.4.3.1  \u003c80 岁、无合并症的高血压药物治疗方案 \u003e 第8页",
+                        "topScore":  0,
+                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.3  药物治疗方案 \u003e 第8页",
                         "topResults":  [
+                                           {
+                                               "docKey":  "hypertension-guideline",
+                                               "docVersion":  "2025",
+                                               "clauseId":  "5.4.3",
+                                               "pageNo":  8,
+                                               "pageEnd":  8,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.3  药物治疗方案 \u003e 第8页"
+                                           },
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
@@ -582,14 +558,6 @@
                                                "pageNo":  9,
                                                "pageEnd":  9,
                                                "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.6  血压≥ 180/110 mmHg 的紧急处理 \u003e 5.4.6.1  血压≥ 180/110 mmHg，不伴心、脑、肾急 \u003e 第9页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "5.4.3.1",
-                                               "pageNo":  8,
-                                               "pageEnd":  8,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.3  药物治疗方案 \u003e 5.4.3.1  \u003c80 岁、无合并症的高血压药物治疗方案 \u003e 第8页"
                                            }
                                        ]
                     },
@@ -597,27 +565,19 @@
                         "chunkStrategy":  "fixed",
                         "id":  "Q13",
                         "answerable":  true,
-                        "rank":  2,
+                        "rank":  1,
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  27.74,
-                        "serverMs":  24,
+                        "latencyMs":  1510.03,
+                        "serverMs":  1506,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.76365889853100288,
-                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.7  特殊情况的处理 \u003e 第9页",
+                        "topScore":  0,
+                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.6  血压≥ 180/110 mmHg 的紧急处理 \u003e 5.4.6.1  血压≥ 180/110 mmHg，不伴心、脑、肾急 \u003e 第9页",
                         "topResults":  [
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "5.4.7",
-                                               "pageNo":  9,
-                                               "pageEnd":  9,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.7  特殊情况的处理 \u003e 第9页"
-                                           },
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
@@ -629,10 +589,18 @@
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
-                                               "clauseId":  "7",
-                                               "pageNo":  13,
-                                               "pageEnd":  13,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 7  转诊 \u003e 第13页"
+                                               "clauseId":  "5.4.5",
+                                               "pageNo":  9,
+                                               "pageEnd":  9,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.5  已用药患者的治疗方案调整建议 \u003e 第9页"
+                                           },
+                                           {
+                                               "docKey":  "hypertension-guideline",
+                                               "docVersion":  "2025",
+                                               "clauseId":  "5.4.7",
+                                               "pageNo":  9,
+                                               "pageEnd":  9,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.7  特殊情况的处理 \u003e 第9页"
                                            }
                                        ]
                     },
@@ -641,16 +609,16 @@
                         "id":  "Q14",
                         "answerable":  true,
                         "rank":  0,
-                        "results":  5,
+                        "results":  1,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  21.2,
-                        "serverMs":  17,
+                        "latencyMs":  1507.97,
+                        "serverMs":  1504,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.73843322715469073,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 7  转诊 \u003e 第13页",
                         "topResults":  [
                                            {
@@ -660,22 +628,6 @@
                                                "pageNo":  13,
                                                "pageEnd":  13,
                                                "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 7  转诊 \u003e 第13页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "8.2",
-                                               "pageNo":  13,
-                                               "pageEnd":  13,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 8  高血压长期随访管理 \u003e 8.2  随访内容 \u003e 第13页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "9.2",
-                                               "pageNo":  13,
-                                               "pageEnd":  13,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 9  筛查与预防 \u003e 9.2  预防管理 \u003e 第13页"
                                            }
                                        ]
                     },
@@ -683,19 +635,27 @@
                         "chunkStrategy":  "fixed",
                         "id":  "Q15",
                         "answerable":  true,
-                        "rank":  1,
-                        "results":  5,
+                        "rank":  2,
+                        "results":  2,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  27.51,
-                        "serverMs":  24,
+                        "latencyMs":  1893.6,
+                        "serverMs":  1890,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.71840071559014862,
-                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 8  高血压长期随访管理 \u003e 8.2  随访内容 \u003e 第13页",
+                        "topScore":  0,
+                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.3  初诊评估 \u003e 第4页",
                         "topResults":  [
+                                           {
+                                               "docKey":  "hypertension-guideline",
+                                               "docVersion":  "2025",
+                                               "clauseId":  "4.3",
+                                               "pageNo":  4,
+                                               "pageEnd":  5,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.3  初诊评估 \u003e 第4页"
+                                           },
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
@@ -703,22 +663,6 @@
                                                "pageNo":  13,
                                                "pageEnd":  13,
                                                "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 8  高血压长期随访管理 \u003e 8.2  随访内容 \u003e 第13页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "7",
-                                               "pageNo":  13,
-                                               "pageEnd":  13,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 7  转诊 \u003e 第13页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "4.3",
-                                               "pageNo":  5,
-                                               "pageEnd":  5,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.3  初诊评估 \u003e 第5页"
                                            }
                                        ]
                     },
@@ -727,16 +671,16 @@
                         "id":  "Q16",
                         "answerable":  true,
                         "rank":  1,
-                        "results":  5,
+                        "results":  1,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  23.6,
-                        "serverMs":  20,
+                        "latencyMs":  1513.78,
+                        "serverMs":  1511,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.78621194609190137,
+                        "topScore":  0,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 9  筛查与预防 \u003e 9.1  筛查方式 \u003e 第13页",
                         "topResults":  [
                                            {
@@ -746,22 +690,6 @@
                                                "pageNo":  13,
                                                "pageEnd":  13,
                                                "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 9  筛查与预防 \u003e 9.1  筛查方式 \u003e 第13页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "4.3",
-                                               "pageNo":  5,
-                                               "pageEnd":  5,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.3  初诊评估 \u003e 第5页"
-                                           },
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "4.2.1",
-                                               "pageNo":  4,
-                                               "pageEnd":  4,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页"
                                            }
                                        ]
                     },
@@ -770,26 +698,18 @@
                         "id":  "Q17",
                         "answerable":  true,
                         "rank":  0,
-                        "results":  5,
+                        "results":  3,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  21.56,
-                        "serverMs":  18,
+                        "latencyMs":  1511.18,
+                        "serverMs":  1508,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.64753571005804411,
-                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 10  健康教育 \u003e 10.2  教育内容 \u003e 第13页",
+                        "topScore":  0,
+                        "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 1  基层高血压管理基本要求 \u003e 1.1  组建管理团队 \u003e 第2页",
                         "topResults":  [
-                                           {
-                                               "docKey":  "hypertension-guideline",
-                                               "docVersion":  "2025",
-                                               "clauseId":  "10.2",
-                                               "pageNo":  13,
-                                               "pageEnd":  14,
-                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 10  健康教育 \u003e 10.2  教育内容 \u003e 第13页"
-                                           },
                                            {
                                                "docKey":  "hypertension-guideline",
                                                "docVersion":  "2025",
@@ -797,6 +717,14 @@
                                                "pageNo":  2,
                                                "pageEnd":  2,
                                                "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 1  基层高血压管理基本要求 \u003e 1.1  组建管理团队 \u003e 第2页"
+                                           },
+                                           {
+                                               "docKey":  "hypertension-guideline",
+                                               "docVersion":  "2025",
+                                               "clauseId":  "10.2",
+                                               "pageNo":  13,
+                                               "pageEnd":  14,
+                                               "citation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 10  健康教育 \u003e 10.2  教育内容 \u003e 第13页"
                                            },
                                            {
                                                "docKey":  "hypertension-guideline",
@@ -812,156 +740,19 @@
                         "chunkStrategy":  "fixed",
                         "id":  "Q18",
                         "answerable":  true,
-                        "rank":  1,
-                        "results":  5,
+                        "rank":  0,
+                        "results":  2,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  27.37,
-                        "serverMs":  24,
+                        "latencyMs":  1508.33,
+                        "serverMs":  1504,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.7429783923574429,
-                        "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页",
+                        "topScore":  0,
+                        "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第三章 风险评估 \u003e 第二十三条 企业识别外部风险，应当关注下列因素： \u003e 第4页",
                         "topResults":  [
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第四条",
-                                               "pageNo":  2,
-                                               "pageEnd":  2,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页"
-                                           },
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第三十五条",
-                                               "pageNo":  6,
-                                               "pageEnd":  7,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第四章 控制活动 \u003e 第三十五条 绩效考评控制要求企业建立和实施绩效考评制度，科学设置考核指标体系，对企业内部各 \u003e 第6页"
-                                           },
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第四十四条",
-                                               "pageNo":  7,
-                                               "pageEnd":  8,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第六章 内部监督 \u003e 第四十四条 企业应当根据本规范及其配套办法，制定内部控制监督制度，明确内部审计机构（或经授 \u003e 第7页"
-                                           }
-                                       ]
-                    },
-                    {
-                        "chunkStrategy":  "fixed",
-                        "id":  "Q19",
-                        "answerable":  true,
-                        "rank":  1,
-                        "results":  5,
-                        "error":  false,
-                        "errorMessage":  "",
-                        "latencyMs":  27.48,
-                        "serverMs":  23,
-                        "asOf":  "2026-11-09",
-                        "includeSuperseded":  false,
-                        "abstained":  false,
-                        "abstainReason":  "",
-                        "topScore":  0.77809653021056369,
-                        "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页",
-                        "topResults":  [
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第四条",
-                                               "pageNo":  2,
-                                               "pageEnd":  2,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页"
-                                           },
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第五条",
-                                               "pageNo":  2,
-                                               "pageEnd":  2,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第五条 企业建立与实施有效的内部控制，应当包括下列要素： \u003e 第2页"
-                                           },
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第十六条",
-                                               "pageNo":  3,
-                                               "pageEnd":  4,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第二章 内部环境 \u003e 第十六条 企业应当制定和实施有利于企业可持续发展的人力资源政策。人力资源政策应当包括下列内 \u003e 第3页"
-                                           }
-                                       ]
-                    },
-                    {
-                        "chunkStrategy":  "fixed",
-                        "id":  "Q20",
-                        "answerable":  true,
-                        "rank":  1,
-                        "results":  5,
-                        "error":  false,
-                        "errorMessage":  "",
-                        "latencyMs":  25.53,
-                        "serverMs":  21,
-                        "asOf":  "2026-11-09",
-                        "includeSuperseded":  false,
-                        "abstained":  false,
-                        "abstainReason":  "",
-                        "topScore":  0.794328026736288,
-                        "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第五条 企业建立与实施有效的内部控制，应当包括下列要素： \u003e 第2页",
-                        "topResults":  [
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第五条",
-                                               "pageNo":  2,
-                                               "pageEnd":  2,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第五条 企业建立与实施有效的内部控制，应当包括下列要素： \u003e 第2页"
-                                           },
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第四条",
-                                               "pageNo":  2,
-                                               "pageEnd":  2,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页"
-                                           },
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第十六条",
-                                               "pageNo":  3,
-                                               "pageEnd":  4,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第二章 内部环境 \u003e 第十六条 企业应当制定和实施有利于企业可持续发展的人力资源政策。人力资源政策应当包括下列内 \u003e 第3页"
-                                           }
-                                       ]
-                    },
-                    {
-                        "chunkStrategy":  "fixed",
-                        "id":  "Q21",
-                        "answerable":  true,
-                        "rank":  1,
-                        "results":  5,
-                        "error":  false,
-                        "errorMessage":  "",
-                        "latencyMs":  22.19,
-                        "serverMs":  19,
-                        "asOf":  "2026-11-09",
-                        "includeSuperseded":  false,
-                        "abstained":  false,
-                        "abstainReason":  "",
-                        "topScore":  0.7328994074164068,
-                        "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第二章 内部环境 \u003e 第十八条 企业应当加强文化建设，培育积极向上的价值观和社会责任感，倡导诚实守信、爱岗敬业、 \u003e 第4页",
-                        "topResults":  [
-                                           {
-                                               "docKey":  "enterprise-internal-control",
-                                               "docVersion":  "2026",
-                                               "clauseId":  "第十八条",
-                                               "pageNo":  4,
-                                               "pageEnd":  4,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第二章 内部环境 \u003e 第十八条 企业应当加强文化建设，培育积极向上的价值观和社会责任感，倡导诚实守信、爱岗敬业、 \u003e 第4页"
-                                           },
                                            {
                                                "docKey":  "enterprise-internal-control",
                                                "docVersion":  "2026",
@@ -973,10 +764,115 @@
                                            {
                                                "docKey":  "enterprise-internal-control",
                                                "docVersion":  "2026",
-                                               "clauseId":  "第二十六条",
-                                               "pageNo":  5,
-                                               "pageEnd":  5,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第三章 风险评估 \u003e 第二十六条 企业应当综合运用风险规避、风险降低、风险分担和风险承受等风险应对策略，实现对风 \u003e 第5页"
+                                               "clauseId":  "第三十五条",
+                                               "pageNo":  6,
+                                               "pageEnd":  7,
+                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第四章 控制活动 \u003e 第三十五条 绩效考评控制要求企业建立和实施绩效考评制度，科学设置考核指标体系，对企业内部各 \u003e 第6页"
+                                           }
+                                       ]
+                    },
+                    {
+                        "chunkStrategy":  "fixed",
+                        "id":  "Q19",
+                        "answerable":  true,
+                        "rank":  1,
+                        "results":  2,
+                        "error":  false,
+                        "errorMessage":  "",
+                        "latencyMs":  1516.9,
+                        "serverMs":  1513,
+                        "asOf":  "2026-11-09",
+                        "includeSuperseded":  false,
+                        "abstained":  false,
+                        "abstainReason":  "",
+                        "topScore":  0,
+                        "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页",
+                        "topResults":  [
+                                           {
+                                               "docKey":  "enterprise-internal-control",
+                                               "docVersion":  "2026",
+                                               "clauseId":  "第四条",
+                                               "pageNo":  2,
+                                               "pageEnd":  2,
+                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页"
+                                           },
+                                           {
+                                               "docKey":  "enterprise-internal-control",
+                                               "docVersion":  "2026",
+                                               "clauseId":  "第五条",
+                                               "pageNo":  2,
+                                               "pageEnd":  2,
+                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第五条 企业建立与实施有效的内部控制，应当包括下列要素： \u003e 第2页"
+                                           }
+                                       ]
+                    },
+                    {
+                        "chunkStrategy":  "fixed",
+                        "id":  "Q20",
+                        "answerable":  true,
+                        "rank":  1,
+                        "results":  4,
+                        "error":  false,
+                        "errorMessage":  "",
+                        "latencyMs":  3528.45,
+                        "serverMs":  3524,
+                        "asOf":  "2026-11-09",
+                        "includeSuperseded":  false,
+                        "abstained":  false,
+                        "abstainReason":  "",
+                        "topScore":  0,
+                        "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页",
+                        "topResults":  [
+                                           {
+                                               "docKey":  "enterprise-internal-control",
+                                               "docVersion":  "2026",
+                                               "clauseId":  "第四条",
+                                               "pageNo":  2,
+                                               "pageEnd":  2,
+                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页"
+                                           },
+                                           {
+                                               "docKey":  "enterprise-internal-control",
+                                               "docVersion":  "2026",
+                                               "clauseId":  "第五条",
+                                               "pageNo":  2,
+                                               "pageEnd":  2,
+                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第五条 企业建立与实施有效的内部控制，应当包括下列要素： \u003e 第2页"
+                                           },
+                                           {
+                                               "docKey":  "enterprise-internal-control",
+                                               "docVersion":  "2026",
+                                               "clauseId":  "第三十五条",
+                                               "pageNo":  6,
+                                               "pageEnd":  7,
+                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第四章 控制活动 \u003e 第三十五条 绩效考评控制要求企业建立和实施绩效考评制度，科学设置考核指标体系，对企业内部各 \u003e 第6页"
+                                           }
+                                       ]
+                    },
+                    {
+                        "chunkStrategy":  "fixed",
+                        "id":  "Q21",
+                        "answerable":  true,
+                        "rank":  1,
+                        "results":  1,
+                        "error":  false,
+                        "errorMessage":  "",
+                        "latencyMs":  1567.35,
+                        "serverMs":  1564,
+                        "asOf":  "2026-11-09",
+                        "includeSuperseded":  false,
+                        "abstained":  false,
+                        "abstainReason":  "",
+                        "topScore":  0,
+                        "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第二章 内部环境 \u003e 第十八条 企业应当加强文化建设，培育积极向上的价值观和社会责任感，倡导诚实守信、爱岗敬业、 \u003e 第4页",
+                        "topResults":  [
+                                           {
+                                               "docKey":  "enterprise-internal-control",
+                                               "docVersion":  "2026",
+                                               "clauseId":  "第十八条",
+                                               "pageNo":  4,
+                                               "pageEnd":  4,
+                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第二章 内部环境 \u003e 第十八条 企业应当加强文化建设，培育积极向上的价值观和社会责任感，倡导诚实守信、爱岗敬业、 \u003e 第4页"
                                            }
                                        ]
                     },
@@ -988,13 +884,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  25.66,
-                        "serverMs":  22,
+                        "latencyMs":  1522.25,
+                        "serverMs":  1518,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.77939750779822747,
+                        "topScore":  0,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第三章 风险评估 \u003e 第二十三条 企业识别外部风险，应当关注下列因素： \u003e 第4页",
                         "topResults":  [
                                            {
@@ -1031,13 +927,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  25.63,
-                        "serverMs":  22,
+                        "latencyMs":  1525.87,
+                        "serverMs":  1523,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.76977647251602976,
+                        "topScore":  0,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第三章 风险评估 \u003e 第二十三条 企业识别外部风险，应当关注下列因素： \u003e 第4页",
                         "topResults":  [
                                            {
@@ -1059,10 +955,10 @@
                                            {
                                                "docKey":  "enterprise-internal-control",
                                                "docVersion":  "2026",
-                                               "clauseId":  "第二十六条",
-                                               "pageNo":  5,
-                                               "pageEnd":  5,
-                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第三章 风险评估 \u003e 第二十六条 企业应当综合运用风险规避、风险降低、风险分担和风险承受等风险应对策略，实现对风 \u003e 第5页"
+                                               "clauseId":  "第五条",
+                                               "pageNo":  2,
+                                               "pageEnd":  2,
+                                               "citation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第五条 企业建立与实施有效的内部控制，应当包括下列要素： \u003e 第2页"
                                            }
                                        ]
                     },
@@ -1074,13 +970,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  23.39,
-                        "serverMs":  20,
+                        "latencyMs":  1268.9,
+                        "serverMs":  1265,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.71846011368098284,
+                        "topScore":  0.7184645857738885,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页",
                         "topResults":  [
                                            {
@@ -1117,13 +1013,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  27.78,
-                        "serverMs":  24,
+                        "latencyMs":  55.81,
+                        "serverMs":  39,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.66781636092869712,
+                        "topScore":  0.66787107756829311,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第四章 控制活动 \u003e 第三十条 授权审批控制要求企业根据常规授权和特别授权的规定，明确各岗位办理业务和事项的权限 \u003e 第5页",
                         "topResults":  [
                                            {
@@ -1160,13 +1056,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  28.01,
-                        "serverMs":  24,
+                        "latencyMs":  898.28,
+                        "serverMs":  895,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.64140622573906436,
+                        "topScore":  0.64142234487532568,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第四章 控制活动 \u003e 第三十一条 会计系统控制要求企业严格执行国家统一的会计准则制度，加强会计基础工作，明确会计 \u003e 第6页",
                         "topResults":  [
                                            {
@@ -1203,13 +1099,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  23.43,
-                        "serverMs":  19,
+                        "latencyMs":  31.2,
+                        "serverMs":  27,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.70937047861678171,
+                        "topScore":  0.70943140218889611,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第六章 内部监督 \u003e 第四十四条 企业应当根据本规范及其配套办法，制定内部控制监督制度，明确内部审计机构（或经授 \u003e 第7页",
                         "topResults":  [
                                            {
@@ -1246,13 +1142,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  40.52,
-                        "serverMs":  36,
+                        "latencyMs":  60.88,
+                        "serverMs":  58,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.63143718872598431,
+                        "topScore":  0.631467743937064,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第六章 内部监督 \u003e 第四十四条 企业应当根据本规范及其配套办法，制定内部控制监督制度，明确内部审计机构（或经授 \u003e 第7页",
                         "topResults":  [
                                            {
@@ -1289,13 +1185,13 @@
                         "results":  4,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  16.63,
-                        "serverMs":  12,
+                        "latencyMs":  46.47,
+                        "serverMs":  43,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.73298064077135949,
+                        "topScore":  0.732985738996112,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.1 诊断标准 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -1332,13 +1228,13 @@
                         "results":  4,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  11.94,
-                        "serverMs":  8,
+                        "latencyMs":  45.63,
+                        "serverMs":  43,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.706447688803827,
+                        "topScore":  0.70652040968890251,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.1 诊断标准 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -1375,13 +1271,13 @@
                         "results":  4,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  12.49,
-                        "serverMs":  8,
+                        "latencyMs":  42.92,
+                        "serverMs":  39,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.69089279066775144,
+                        "topScore":  0.69083447242729146,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.1 诊断标准 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -1418,13 +1314,13 @@
                         "results":  4,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  11.91,
-                        "serverMs":  8,
+                        "latencyMs":  30.39,
+                        "serverMs":  27,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.70048381380981783,
+                        "topScore":  0.70051252841957423,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.2 诊断流程 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -1461,13 +1357,13 @@
                         "results":  4,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  13.61,
-                        "serverMs":  9,
+                        "latencyMs":  46.84,
+                        "serverMs":  43,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.59155817434397973,
+                        "topScore":  0.59156532689794217,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.2 诊断流程 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -1504,13 +1400,13 @@
                         "results":  4,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  40.25,
-                        "serverMs":  9,
+                        "latencyMs":  50.8,
+                        "serverMs":  48,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.55644850577153215,
+                        "topScore":  0.55643003506305977,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.2 诊断流程 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -1547,13 +1443,13 @@
                         "results":  4,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  15.12,
-                        "serverMs":  11,
+                        "latencyMs":  42.48,
+                        "serverMs":  38,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.667048315195804,
+                        "topScore":  0.66682579123326469,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.2 诊断流程 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -1590,13 +1486,13 @@
                         "results":  0,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  24.87,
-                        "serverMs":  20,
+                        "latencyMs":  73.85,
+                        "serverMs":  59,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  true,
                         "abstainReason":  "NO_MATCH",
-                        "topScore":  0.46869269573225147,
+                        "topScore":  0.46869682892523162,
                         "topCitation":  "",
                         "topResults":  [
 
@@ -1610,13 +1506,13 @@
                         "results":  0,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  26.36,
-                        "serverMs":  23,
+                        "latencyMs":  49.93,
+                        "serverMs":  46,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  true,
                         "abstainReason":  "NO_MATCH",
-                        "topScore":  0.41310394973569187,
+                        "topScore":  0.41315677244406229,
                         "topCitation":  "",
                         "topResults":  [
 
@@ -1630,13 +1526,13 @@
                         "results":  0,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  22.1,
-                        "serverMs":  18,
+                        "latencyMs":  53.58,
+                        "serverMs":  49,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  true,
                         "abstainReason":  "TOO_NOISY",
-                        "topScore":  0.59695709816835463,
+                        "topScore":  0.59690370301324014,
                         "topCitation":  "",
                         "topResults":  [
 
@@ -1650,13 +1546,13 @@
                         "results":  0,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  22.25,
-                        "serverMs":  19,
+                        "latencyMs":  42.69,
+                        "serverMs":  40,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  true,
                         "abstainReason":  "NO_MATCH",
-                        "topScore":  0.51202509165558785,
+                        "topScore":  0.51207935666093418,
                         "topCitation":  "",
                         "topResults":  [
 
@@ -1670,13 +1566,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  23.93,
-                        "serverMs":  19,
+                        "latencyMs":  53.37,
+                        "serverMs":  48,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.65013345181146664,
+                        "topScore":  0.65012249801604916,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.1  启动药物治疗时机 \u003e 第6页",
                         "topResults":  [
                                            {
@@ -1713,13 +1609,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  34.08,
-                        "serverMs":  30,
+                        "latencyMs":  26.52,
+                        "serverMs":  23,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.78016354978581992,
+                        "topScore":  0.78020104240834165,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -1756,13 +1652,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  35.13,
-                        "serverMs":  31,
+                        "latencyMs":  23.23,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.75616680563502514,
+                        "topScore":  0.75609270465109835,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -1799,13 +1695,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  31.8,
-                        "serverMs":  28,
+                        "latencyMs":  24.22,
+                        "serverMs":  21,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.71194267579989134,
+                        "topScore":  0.71196868967360594,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.1  诊断标准 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -1842,13 +1738,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  30.41,
-                        "serverMs":  26,
+                        "latencyMs":  22.55,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.73814097753709651,
+                        "topScore":  0.73813646602350658,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.2  诊断流程 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -1885,13 +1781,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  34.34,
-                        "serverMs":  30,
+                        "latencyMs":  7.81,
+                        "serverMs":  4,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.65110884017406645,
+                        "topScore":  0.65099569815602765,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.7  特殊情况的处理 \u003e 第9页",
                         "topResults":  [
                                            {
@@ -1928,13 +1824,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  28.27,
-                        "serverMs":  24,
+                        "latencyMs":  23.54,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.75885868072518392,
+                        "topScore":  0.7588686038412813,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.2  高血压诊断标准 \u003e 4.2.3  血压分类 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -1971,13 +1867,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  30.12,
-                        "serverMs":  26,
+                        "latencyMs":  56.49,
+                        "serverMs":  54,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.70975579939267264,
+                        "topScore":  0.7097473951452733,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.1  治疗原则 \u003e 第5页",
                         "topResults":  [
                                            {
@@ -2014,13 +1910,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  29.65,
-                        "serverMs":  25,
+                        "latencyMs":  59.49,
+                        "serverMs":  56,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.75757614590870348,
+                        "topScore":  0.75754470718492273,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.2  降压目标 \u003e 第5页",
                         "topResults":  [
                                            {
@@ -2057,13 +1953,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  35.1,
-                        "serverMs":  31,
+                        "latencyMs":  41.57,
+                        "serverMs":  38,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.75225257873535689,
+                        "topScore":  0.75223381910546383,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.3  生活方式干预 \u003e 第5页",
                         "topResults":  [
                                            {
@@ -2100,13 +1996,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  29.05,
-                        "serverMs":  24,
+                        "latencyMs":  22.57,
+                        "serverMs":  19,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.751801558429522,
+                        "topScore":  0.75183865449894161,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.1  启动药物治疗时机 \u003e 第6页",
                         "topResults":  [
                                            {
@@ -2143,13 +2039,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  28.56,
-                        "serverMs":  25,
+                        "latencyMs":  24.15,
+                        "serverMs":  21,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.76153536072166006,
+                        "topScore":  0.76155459605346365,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 1  基层高血压管理基本要求 \u003e 1.3  保障基本药物 \u003e 第2页",
                         "topResults":  [
                                            {
@@ -2186,13 +2082,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  26.98,
-                        "serverMs":  23,
+                        "latencyMs":  24.51,
+                        "serverMs":  21,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.72777368823553912,
+                        "topScore":  0.72768533788914214,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.3  药物治疗方案 \u003e 5.4.3.1  \u003c80 岁、无合并症的高血压药物治疗方案 \u003e 第8页",
                         "topResults":  [
                                            {
@@ -2229,13 +2125,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  32.47,
-                        "serverMs":  29,
+                        "latencyMs":  23.06,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.70027415742614219,
+                        "topScore":  0.70024253724580943,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 7  转诊 \u003e 第13页",
                         "topResults":  [
                                            {
@@ -2272,13 +2168,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  25.58,
-                        "serverMs":  22,
+                        "latencyMs":  23.69,
+                        "serverMs":  21,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.7699534708344814,
+                        "topScore":  0.76975722493191656,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 8  高血压长期随访管理 \u003e 8.1  随访频率 \u003e 第13页",
                         "topResults":  [
                                            {
@@ -2315,13 +2211,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  32.49,
-                        "serverMs":  29,
+                        "latencyMs":  27,
+                        "serverMs":  24,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.69768456248233457,
+                        "topScore":  0.69777532233152961,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 4  高血压诊断与评估 \u003e 4.3  初诊评估 \u003e 第4页",
                         "topResults":  [
                                            {
@@ -2358,13 +2254,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  26.76,
+                        "latencyMs":  27.1,
                         "serverMs":  23,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.746794208693171,
+                        "topScore":  0.74683222136882133,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 9  筛查与预防 \u003e 9.1  筛查方式 \u003e 第13页",
                         "topResults":  [
                                            {
@@ -2401,13 +2297,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  26.24,
-                        "serverMs":  23,
+                        "latencyMs":  7.95,
+                        "serverMs":  4,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.69463934834484853,
+                        "topScore":  0.694639159527045,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 10  健康教育 \u003e 10.1  基本要求 \u003e 第13页",
                         "topResults":  [
                                            {
@@ -2444,13 +2340,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  30.77,
-                        "serverMs":  27,
+                        "latencyMs":  24.29,
+                        "serverMs":  21,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.765823317291039,
+                        "topScore":  0.76578873262564939,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第三条 本规范所称内部控制，是由企业董事会、监事会、经理层和全体员工实施的、旨在实现控制目 \u003e 第2页",
                         "topResults":  [
                                            {
@@ -2487,13 +2383,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  32.23,
-                        "serverMs":  28,
+                        "latencyMs":  22.76,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.73723784567908812,
+                        "topScore":  0.73720322452651676,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页",
                         "topResults":  [
                                            {
@@ -2530,13 +2426,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  29.63,
-                        "serverMs":  26,
+                        "latencyMs":  23.78,
+                        "serverMs":  21,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.7328691245785558,
+                        "topScore":  0.7328232408482015,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第四条 企业建立与实施内部控制，应当遵循下列原则： \u003e 第2页",
                         "topResults":  [
                                            {
@@ -2573,13 +2469,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  27.21,
-                        "serverMs":  23,
+                        "latencyMs":  55.11,
+                        "serverMs":  52,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.73139185157029474,
+                        "topScore":  0.73138471946347172,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第三章 风险评估 \u003e 第二十四条 企业应当采用定性与定量相结合的方法，按照风险发生的可能性及其影响程度等，对识别 \u003e 第5页",
                         "topResults":  [
                                            {
@@ -2616,13 +2512,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  29.5,
-                        "serverMs":  25,
+                        "latencyMs":  23.16,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.669401943683629,
+                        "topScore":  0.66940824060051407,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第三章 风险评估 \u003e 第二十二条 企业识别内部风险，应当关注下列因素： \u003e 第4页",
                         "topResults":  [
                                            {
@@ -2659,13 +2555,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  30.06,
-                        "serverMs":  26,
+                        "latencyMs":  22.64,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.66275982248318976,
+                        "topScore":  0.66264853814969926,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第三章 风险评估 \u003e 第二十二条 企业识别内部风险，应当关注下列因素： \u003e 第4页",
                         "topResults":  [
                                            {
@@ -2702,13 +2598,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  26.18,
-                        "serverMs":  22,
+                        "latencyMs":  23.11,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.71546653761070922,
+                        "topScore":  0.715458789496689,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第一章 总 则 \u003e 第五条 企业建立与实施有效的内部控制，应当包括下列要素： \u003e 第2页",
                         "topResults":  [
                                            {
@@ -2745,13 +2641,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  31.02,
-                        "serverMs":  27,
+                        "latencyMs":  21.09,
+                        "serverMs":  7,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.63651910698876635,
+                        "topScore":  0.63659827272913039,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第四章 控制活动 \u003e 第三十条 授权审批控制要求企业根据常规授权和特别授权的规定，明确各岗位办理业务和事项的权限 \u003e 第6页",
                         "topResults":  [
                                            {
@@ -2788,13 +2684,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  30.54,
-                        "serverMs":  27,
+                        "latencyMs":  22.43,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.64669716715270165,
+                        "topScore":  0.64668032367463679,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第四章 控制活动 \u003e 第三十三条 预算控制要求企业实施全面预算管理制度，明确各责任单位在预算管理中的职责权限，规 \u003e 第6页",
                         "topResults":  [
                                            {
@@ -2831,13 +2727,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  26.84,
-                        "serverMs":  23,
+                        "latencyMs":  23.76,
+                        "serverMs":  21,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.733824485496504,
+                        "topScore":  0.73388434057394025,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第六章 内部监督 \u003e 第四十四条 企业应当根据本规范及其配套办法，制定内部控制监督制度，明确内部审计机构（或经授 \u003e 第7页",
                         "topResults":  [
                                            {
@@ -2874,13 +2770,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  26.99,
-                        "serverMs":  22,
+                        "latencyMs":  21.8,
+                        "serverMs":  19,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.70059342976847838,
+                        "topScore":  0.7006344199180653,
                         "topCitation":  "《enterprise-policy-2026》v2026（2026-01-01 生效） \u003e 第六章 内部监督 \u003e 第四十五条 企业应当制定内部控制缺陷认定标准，对监督过程中发现的内部控制缺陷，应当分析缺陷 \u003e 第8页",
                         "topResults":  [
                                            {
@@ -2917,13 +2813,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  20.21,
-                        "serverMs":  6,
+                        "latencyMs":  5.88,
+                        "serverMs":  3,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.734310313124091,
+                        "topScore":  0.73438914213245388,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.1 诊断标准 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -2960,13 +2856,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  9.54,
-                        "serverMs":  5,
+                        "latencyMs":  6.91,
+                        "serverMs":  3,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.69856066167806918,
+                        "topScore":  0.69862808103620189,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.1 诊断标准 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -3003,13 +2899,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  9.26,
-                        "serverMs":  5,
+                        "latencyMs":  5.19,
+                        "serverMs":  3,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.68852994774193,
+                        "topScore":  0.68847127235621175,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.1 诊断标准 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -3046,13 +2942,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  10.57,
-                        "serverMs":  6,
+                        "latencyMs":  5.78,
+                        "serverMs":  3,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.69134666595896854,
+                        "topScore":  0.69138312781750555,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.2 诊断流程 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -3089,13 +2985,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  12.4,
-                        "serverMs":  8,
+                        "latencyMs":  7.1,
+                        "serverMs":  4,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.63442711996224943,
+                        "topScore":  0.63443629907480925,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 5.2 降压目标 \u003e 第2页",
                         "topResults":  [
                                            {
@@ -3132,13 +3028,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  12.17,
-                        "serverMs":  8,
+                        "latencyMs":  10.62,
+                        "serverMs":  7,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.5835880289323323,
+                        "topScore":  0.58357468745558527,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 8.1 随访频率 \u003e 第2页",
                         "topResults":  [
                                            {
@@ -3175,13 +3071,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  12.92,
-                        "serverMs":  8,
+                        "latencyMs":  9.99,
+                        "serverMs":  6,
                         "asOf":  "2024-06-01",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.56732563473805131,
+                        "topScore":  0.56713223367713506,
                         "topCitation":  "《hypertension-2024》v2024（2024-01-01 生效） \u003e 测试用摘编 \u003e 4.2 高血压诊断标准 \u003e 4.2.2 诊断流程 \u003e 第1页",
                         "topResults":  [
                                            {
@@ -3218,13 +3114,13 @@
                         "results":  0,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  29.7,
-                        "serverMs":  25,
+                        "latencyMs":  27.71,
+                        "serverMs":  24,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  true,
                         "abstainReason":  "NO_MATCH",
-                        "topScore":  0.46098665544278761,
+                        "topScore":  0.46100512126288207,
                         "topCitation":  "",
                         "topResults":  [
 
@@ -3238,13 +3134,13 @@
                         "results":  0,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  33.37,
-                        "serverMs":  29,
+                        "latencyMs":  22.42,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  true,
                         "abstainReason":  "NO_MATCH",
-                        "topScore":  0.44986403295372468,
+                        "topScore":  0.44992679954450621,
                         "topCitation":  "",
                         "topResults":  [
 
@@ -3258,13 +3154,13 @@
                         "results":  0,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  28.53,
-                        "serverMs":  24,
+                        "latencyMs":  22.84,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  true,
                         "abstainReason":  "TOO_NOISY",
-                        "topScore":  0.60940360462451137,
+                        "topScore":  0.60936237406220128,
                         "topCitation":  "",
                         "topResults":  [
 
@@ -3278,13 +3174,13 @@
                         "results":  0,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  29.78,
-                        "serverMs":  25,
+                        "latencyMs":  22.59,
+                        "serverMs":  20,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  true,
                         "abstainReason":  "NO_MATCH",
-                        "topScore":  0.49566340239687079,
+                        "topScore":  0.4956940111932,
                         "topCitation":  "",
                         "topResults":  [
 
@@ -3298,13 +3194,13 @@
                         "results":  5,
                         "error":  false,
                         "errorMessage":  "",
-                        "latencyMs":  29.38,
-                        "serverMs":  24,
+                        "latencyMs":  24.74,
+                        "serverMs":  22,
                         "asOf":  "2026-11-09",
                         "includeSuperseded":  false,
                         "abstained":  false,
                         "abstainReason":  "",
-                        "topScore":  0.67458873987197876,
+                        "topScore":  0.67456116584828063,
                         "topCitation":  "《hypertension-2025》v2025（2025-01-01 生效） \u003e 5  高血压治疗 \u003e 5.4  降压药物治疗 \u003e 5.4.2  降压药物选择 \u003e 第6页",
                         "topResults":  [
                                            {

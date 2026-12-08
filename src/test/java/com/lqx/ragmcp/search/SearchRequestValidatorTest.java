@@ -22,7 +22,7 @@ class SearchRequestValidatorTest {
     @Test
     void appliesContractDefaults() {
         SearchQuery query = SearchRequestValidator.validate(
-                new SearchRequest(" 高血压 ", null, null, null, null, null, null, null, null), TODAY);
+                new SearchRequest(" 高血压 ", null, null, null, null, null, null, null), TODAY);
 
         assertThat(query.query()).isEqualTo("高血压");
         assertThat(query.topK()).isEqualTo(5);
@@ -46,10 +46,10 @@ class SearchRequestValidatorTest {
 
     @Test
     void topKMustBeOneToTwenty() {
-        assertValidationField(new SearchRequest("q", 0, null, null, null, null, null, null, null), "topK");
-        assertValidationField(new SearchRequest("q", 21, null, null, null, null, null, null, null), "topK");
+        assertValidationField(new SearchRequest("q", 0, null, null, null, null, null, null), "topK");
+        assertValidationField(new SearchRequest("q", 21, null, null, null, null, null, null), "topK");
         assertThat(SearchRequestValidator.validate(
-                new SearchRequest("q", 20, null, null, null, null, null, null, null), TODAY).topK())
+                new SearchRequest("q", 20, null, null, null, null, null, null), TODAY).topK())
                 .isEqualTo(20);
     }
 
@@ -58,7 +58,7 @@ class SearchRequestValidatorTest {
         UUID id = UUID.randomUUID();
         assertThat(SearchRequestValidator.validate(
                 new SearchRequest("q", null, List.of(id.toString(), id.toString()), null,
-                        null, null, null, null, null), TODAY).docIds())
+                        null, null, null, null), TODAY).docIds())
                 .containsExactly(id);
 
         List<String> tooMany = new ArrayList<>();
@@ -66,12 +66,12 @@ class SearchRequestValidatorTest {
             tooMany.add(UUID.randomUUID().toString());
         }
         assertValidationField(new SearchRequest("q", null, tooMany, null,
-                null, null, null, null, null), "docIds");
+                null, null, null, null), "docIds");
 
         assertValidationField(new SearchRequest("q", null, List.of("not-a-uuid"), null,
-                null, null, null, null, null), "docIds");
+                null, null, null, null), "docIds");
         assertValidationField(new SearchRequest("q", null, List.of(" "), null,
-                null, null, null, null, null), "docIds");
+                null, null, null, null), "docIds");
     }
 
     @Test
@@ -95,15 +95,15 @@ class SearchRequestValidatorTest {
     @Test
     void asOfDefaultsTodayAndBoundaryDatesAreAccepted() {
         assertThat(SearchRequestValidator.validate(
-                new SearchRequest("q", null, null, null, null, null, null, null, null), TODAY).asOf())
+                new SearchRequest("q", null, null, null, null, null, null, null), TODAY).asOf())
                 .isEqualTo(TODAY);
         assertThat(SearchRequestValidator.validate(
                 new SearchRequest("q", null, null, null, "1900-01-01",
-                        null, null, null, null), TODAY).asOf())
+                        null, null, null), TODAY).asOf())
                 .isEqualTo(LocalDate.of(1900, 1, 1));
         assertThat(SearchRequestValidator.validate(
                 new SearchRequest("q", null, null, null, "2100-12-31",
-                        null, null, null, null), TODAY).asOf())
+                        null, null, null), TODAY).asOf())
                 .isEqualTo(LocalDate.of(2100, 12, 31));
     }
 
@@ -111,30 +111,30 @@ class SearchRequestValidatorTest {
     void pastAsOfSelectsHistoricalMode() {
         SearchQuery query = SearchRequestValidator.validate(
                 new SearchRequest("q", null, null, null, "2024-06-01",
-                        null, null, null, null), TODAY);
+                        null, null, null), TODAY);
         assertThat(query.versionMode()).isEqualTo(SearchVersionMode.HISTORICAL);
 
         SearchQuery included = SearchRequestValidator.validate(
                 new SearchRequest("q", null, null, null, "2024-06-01",
-                        true, null, null, null), TODAY);
+                        true, null, null), TODAY);
         assertThat(included.versionMode()).isEqualTo(SearchVersionMode.INCLUDE_SUPERSEDED);
     }
 
     @Test
     void chunkStrategyOnlyAcceptsFixedAndHeading() {
         assertValidationField(new SearchRequest("q", null, null, null, null,
-                null, "semantic", null, null), "chunkStrategy");
+                null, "semantic", null), "chunkStrategy");
         assertThat(SearchRequestValidator.validate(new SearchRequest("q", null, null, null,
-                null, null, "FIXED", null, null), TODAY).chunkStrategy())
+                null, null, "FIXED", null), TODAY).chunkStrategy())
                 .isEqualTo(ChunkStrategy.FIXED);
     }
 
     @Test
     void strategyOnlyAcceptsHybridVectorKeyword() {
         assertValidationField(new SearchRequest("q", null, null, null, null,
-                null, null, "bm25", null), "strategy");
+                null, null, "bm25"), "strategy");
         assertThat(SearchRequestValidator.validate(new SearchRequest("q", null, null, null,
-                null, null, null, "KEYWORD", null), TODAY).strategy())
+                null, null, null, "KEYWORD"), TODAY).strategy())
                 .isEqualTo(SearchStrategy.KEYWORD);
     }
 
@@ -146,11 +146,11 @@ class SearchRequestValidatorTest {
     }
 
     private SearchRequest request(String query) {
-        return new SearchRequest(query, null, null, null, null, null, null, null, null);
+        return new SearchRequest(query, null, null, null, null, null, null, null);
     }
 
     private SearchRequest requestWithVersion(String version) {
-        return new SearchRequest("q", null, null, version, null, null, null, null, null);
+        return new SearchRequest("q", null, null, version, null, null, null, null);
     }
 
     private void assertValidationField(SearchRequest request, String field) {
@@ -163,7 +163,7 @@ class SearchRequestValidatorTest {
 
     private void assertAsOfError(String asOf) {
         assertThatThrownBy(() -> SearchRequestValidator.validate(
-                new SearchRequest("q", null, null, null, asOf, null, null, null, null), TODAY))
+                new SearchRequest("q", null, null, null, asOf, null, null, null), TODAY))
                 .isInstanceOfSatisfying(ApiException.class,
                         ex -> assertThat(ex.errorCode()).isEqualTo(ErrorCode.INVALID_AS_OF));
     }

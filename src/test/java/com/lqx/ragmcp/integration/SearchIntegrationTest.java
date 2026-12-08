@@ -50,8 +50,8 @@ class SearchIntegrationTest extends AbstractIntegrationTest {
         assertThat(response.get("chunkStrategy").asText()).isEqualTo("heading");
         assertThat(response.get("strategy").asText()).isEqualTo("hybrid");
         assertThat(response.get("tookMs").asLong()).isGreaterThanOrEqualTo(0);
-        assertThat(response.get("conflicts").isArray()).isTrue();
-        assertThat(response.get("conflicts")).isEmpty();
+        assertThat(response.has("conflicts")).isFalse();
+        assertThat(response.get("degraded").asBoolean()).isFalse();
         assertThat(response.get("results")).isNotEmpty();
 
         JsonNode first = response.get("results").get(0);
@@ -218,7 +218,7 @@ class SearchIntegrationTest extends AbstractIntegrationTest {
         JsonNode emptyDatabase = search(Map.of(
                 "query", "不存在", "topK", 5, "asOf", "2026-11-09"), 200);
         assertThat(emptyDatabase.get("results")).isEmpty();
-        assertThat(emptyDatabase.get("conflicts")).isEmpty();
+        assertThat(emptyDatabase.has("conflicts")).isFalse();
 
         UUID docId = insertDocument("none", "无命中", "2025", "ACTIVE",
                 LocalDate.of(2025, 1, 1), null);
@@ -285,6 +285,80 @@ class SearchIntegrationTest extends AbstractIntegrationTest {
         JsonNode keyword = search(Map.of(
                 "query", "q", "strategy", "keyword", "asOf", "2026-11-09"), 200);
         assertThat(keyword.get("results")).isEmpty();
+    }
+
+    @Test
+    void hybridDegradesToPgTrgmKeywordWhenEmbeddingFails() throws Exception {
+        UUID docId = insertDocument("degrade-doc", "高血压指南", "2025", "ACTIVE",
+                LocalDate.of(2025, 1, 1), null);
+        insertChunk(docId, "heading", 0, "诊室血压收缩压大于等于 140 mmHg 或舒张压大于等于 90 mmHg。",
+                "4.2.1", "第四章 > 4.2.1", 4);
+
+        FakeEmbeddingService.FAIL_NEXT.set(true);
+        JsonNode response = search(Map.of(
+                "query", "诊室血压 140 mmHg",
+                "strategy", "hybrid",
+                "asOf", "2026-11-09"), 200);
+
+        assertThat(response.get("degraded").asBoolean()).isTrue();
+        assertThat(response.get("degradedReason").asText()).isEqualTo("EMBEDDING_UNAVAILABLE");
+        assertThat(response.get("abstained").asBoolean()).isFalse();
+        assertThat(response.get("results")).isNotEmpty();
+        assertThat(resultDocIds(response)).contains(docId);
+    }
+
+    @Test
+    void rowLevelAclFiltersUnauthorizedTenantAndVisibilityScopesInSql() throws Exception {
+        UUID financeDoc = insertDocumentWithAcl("fin-policy", "财务报销保密制度", "2026", "ACTIVE",
+                LocalDate.of(2025, 1, 1), null, "tenant-alpha", "{\"dept:finance\"}");
+        insertChunk(financeDoc, "heading", 0, "财务报销审批权限为总监级以上审批。", "1.1", "第一章", 1);
+
+        // Wrong tenant -> 0 results
+        JsonNode wrongTenant = search(Map.of(
+                "query", "财务报销审批权限",
+                "strategy", "hybrid",
+                "asOf", "2026-11-09",
+                "tenantId", "tenant-beta",
+                "visibilityScopes", List.of("dept:finance")), 200);
+        assertThat(wrongTenant.get("results")).isEmpty();
+
+        // Same tenant, wrong department scope -> 0 results
+        JsonNode wrongDept = search(Map.of(
+                "query", "财务报销审批权限",
+                "strategy", "hybrid",
+                "asOf", "2026-11-09",
+                "tenantId", "tenant-alpha",
+                "visibilityScopes", List.of("dept:hr")), 200);
+        assertThat(wrongDept.get("results")).isEmpty();
+
+        // Same tenant, authorized department scope -> returns doc
+        JsonNode authorized = search(Map.of(
+                "query", "财务报销审批权限",
+                "strategy", "hybrid",
+                "asOf", "2026-11-09",
+                "tenantId", "tenant-alpha",
+                "visibilityScopes", List.of("dept:finance")), 200);
+        assertThat(resultDocIds(authorized)).containsExactly(financeDoc);
+    }
+
+    private UUID insertDocumentWithAcl(String docKey, String title, String version, String status,
+                                       LocalDate effectiveFrom, LocalDate effectiveTo,
+                                       String tenantId, String visibilityScopePgArray) {
+        UUID id = UUID.randomUUID();
+        String checksum = String.format("%064x", id.getMostSignificantBits() & Long.MAX_VALUE);
+        jdbc.update("""
+                        INSERT INTO kb_document
+                          (id, doc_key, title, source_type, source_uri, checksum, version,
+                           embedding_model, effective_from, effective_to, status, metadata,
+                           tenant_id, visibility_scope)
+                        VALUES
+                          (?::uuid, ?, ?, 'MD', ?, ?, ?, 'bge-m3', ?::date, ?::date, ?, '{}'::jsonb,
+                           ?, ?::text[])
+                        """,
+                id.toString(), docKey, title, "upload://" + docKey + ".md", checksum, version,
+                effectiveFrom.toString(), effectiveTo == null ? null : effectiveTo.toString(),
+                status, tenantId, visibilityScopePgArray);
+        return id;
     }
 
     private JsonNode search(Map<String, Object> body, int expectedStatus) throws Exception {

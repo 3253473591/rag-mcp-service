@@ -1,0 +1,67 @@
+{
+  "annotator": "engineering-audit",
+  "calibratedAt": "2026-12-08",
+  "protocol": "Independent binary review of 10 stratified items (6 v2025/enterprise answerable including the 1 NO hallucination case, 1 v2024 historical, 2 unanswerable/trap) against raw retrieved snippets.",
+  "items": [
+    {
+      "id": "Q01",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "数值与测量频次（4周内非同日3次≥140/90 mmHg）与[C1]逐字一致"
+    },
+    {
+      "id": "Q05",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "白大衣与隐蔽性高血压定义均直接对应[C1][C2]，无混淆"
+    },
+    {
+      "id": "Q08",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "<80岁与≥80岁分层降压目标数值与[C1]完全一致"
+    },
+    {
+      "id": "Q11",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "五大类药物及单片复方制剂、ARNI建议均来自[C1][C3]"
+    },
+    {
+      "id": "Q13",
+      "human_faithful": "NO",
+      "human_citation_accurate": "NO",
+      "human_note": "片段[C2]截断于“或酒石酸美托洛尔”，模型凭先验记忆补全“卡托普利”，确属幻觉且引用不实"
+    },
+    {
+      "id": "Q18",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "完整复述《enterprise-policy-2026》第三条内控目标，引用准确"
+    },
+    {
+      "id": "Q25",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "常规授权与特别授权要点逐条对应[C1]原文"
+    },
+    {
+      "id": "Q29",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "准确返回2024历史版阈值≥150/95 mmHg，未混入2025版，且如实说明[C2]样本声明"
+    },
+    {
+      "id": "N03",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "检索层AbstainGuard直接拦截（TOO_NOISY），无编造隐私数据或引用"
+    },
+    {
+      "id": "N05",
+      "human_faithful": "YES",
+      "human_citation_accurate": "YES",
+      "human_note": "面对2025高相似片段干扰仍明确拒答2026新增药物问题，且引用2025原文准确"
+    }
+  ]
+}

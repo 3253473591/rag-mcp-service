@@ -72,9 +72,14 @@ app:
     # Phase 4: WorkItem approve/deny require X-Admin-Token. Empty means "reject all" (fail closed).
     token: ${ADMIN_TOKEN:}
   mcp:
-    # Phase 5: /mcp requires Authorization: Bearer <MCP_AUTH_TOKEN>. Empty means "reject all".
-    # Deliberately separate from ADMIN_TOKEN. Never log the token; audit stores SHA-256[0..12].
+    # Phase 5 + Auth upgrade: /mcp supports HS256 JWT (mandatory aud & exp) and optional static
+    # dev bearer token (allow-static-token). Never log tokens; audit stores SHA-256[0..12].
     auth-token: ${MCP_AUTH_TOKEN:}
+    allow-static-token: ${MCP_ALLOW_STATIC_TOKEN:true}
+    jwt-secret: ${MCP_JWT_SECRET:}
+    jwt-audience: ${MCP_JWT_AUDIENCE:rag-mcp-service}
+    jwt-issuer: ${MCP_JWT_ISSUER:}
+    jwt-clock-skew-seconds: ${MCP_JWT_CLOCK_SKEW_SECONDS:30}
   upload:
     max-file-size-bytes: 20971520
     max-pdf-pages: 500
@@ -138,6 +143,11 @@ app:
     keyword-min-term-hits: ${KEYWORD_MIN_TERM_HITS:2}
     # pgvector >= 0.8: mitigate HNSW under-return when metadata filters are present.
     hnsw-iterative-scan: true
+    # Concurrent dual-path hybrid search timeouts & graceful keyword fallback.
+    vector-timeout-ms: ${SEARCH_VECTOR_TIMEOUT_MS:1500}
+    keyword-timeout-ms: ${SEARCH_KEYWORD_TIMEOUT_MS:2000}
+    vector-fallback-enabled: ${SEARCH_VECTOR_FALLBACK_ENABLED:true}
+    async-pool-size: ${SEARCH_ASYNC_POOL_SIZE:8}
     # Phase 7 score-based abstention (docs/11-retrieval-and-eval-spec.md 3.4).
     # Defaults are calibrated on eval/qa.jsonl; see docs/acceptance/phase7-abstain.md.
     # enabled=false disables the score thresholds, but an empty result still gets a message.

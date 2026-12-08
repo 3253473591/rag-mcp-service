@@ -4,11 +4,16 @@ import com.lqx.ragmcp.api.dto.AbstainDiagnostics;
 import com.lqx.ragmcp.api.dto.SearchRequest;
 import com.lqx.ragmcp.api.dto.SearchResponse;
 import com.lqx.ragmcp.api.dto.SearchResultItem;
+import com.lqx.ragmcp.api.error.ApiException;
+import com.lqx.ragmcp.api.error.ErrorCode;
 import com.lqx.ragmcp.config.AbstainProperties;
 import com.lqx.ragmcp.config.RerankProperties;
 import com.lqx.ragmcp.config.SearchProperties;
+import io.micrometer.core.instrument.MeterRegistry;
+import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -16,11 +21,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * POST /api/v1/search orchestration: validate -> query embedding -> vector/keyword candidates
- * -> RRF -> score-based abstention guard -> response. Retrieval failures are never converted into
- * an empty result set, and an empty result is never returned with an empty message.
+ * POST /api/v1/search orchestration: validate -> concurrent vector/keyword candidates (with
+ * independent timeout and automatic keyword fallback on vector/embedding failure in hybrid mode)
+ * -> RRF -> rerank -> score-based abstention guard -> response.
  */
 @Service
 public class SearchService {
@@ -33,17 +45,42 @@ public class SearchService {
     private final SearchProperties properties;
     private final AbstainGuard abstainGuard;
     private final AnswerFallback answerFallback;
+    private final MeterRegistry meterRegistry;
+    private final ExecutorService routeExecutor;
 
+    @Autowired
     public SearchService(QueryVectorProvider queryVectorProvider,
                          SearchRepository searchRepository,
                          SearchProperties properties,
                          AbstainGuard abstainGuard,
-                         AnswerFallback answerFallback) {
+                         AnswerFallback answerFallback,
+                         @Autowired(required = false) MeterRegistry meterRegistry) {
         this.queryVectorProvider = queryVectorProvider;
         this.searchRepository = searchRepository;
         this.properties = properties;
         this.abstainGuard = abstainGuard;
         this.answerFallback = answerFallback;
+        this.meterRegistry = meterRegistry;
+        AtomicInteger threadIndex = new AtomicInteger(1);
+        this.routeExecutor = Executors.newFixedThreadPool(properties.getAsyncPoolSize(), runnable -> {
+            Thread t = new Thread(runnable, "search-route-" + threadIndex.getAndIncrement());
+            t.setDaemon(true);
+            return t;
+        });
+    }
+
+    /** Convenience constructor for unit tests without a MeterRegistry. */
+    public SearchService(QueryVectorProvider queryVectorProvider,
+                         SearchRepository searchRepository,
+                         SearchProperties properties,
+                         AbstainGuard abstainGuard,
+                         AnswerFallback answerFallback) {
+        this(queryVectorProvider, searchRepository, properties, abstainGuard, answerFallback, null);
+    }
+
+    @PreDestroy
+    public void shutdown() {
+        routeExecutor.shutdownNow();
     }
 
     public SearchResponse search(SearchRequest request) {
@@ -54,23 +91,11 @@ public class SearchService {
         long startedAt = System.nanoTime();
         SearchQuery query = SearchRequestValidator.validate(request, today);
 
-        List<SearchCandidate> vectorCandidates = List.of();
-        if (query.strategy().usesVector()) {
-            float[] queryVector = embedQuery(query.query());
-            vectorCandidates = searchRepository.vectorSearch(
-                    query, queryVector, properties.getCandidateLimit());
-        }
-
-        List<SearchCandidate> keywordCandidates = List.of();
-        if (query.strategy().usesKeyword()) {
-            // The hybrid route requires a chunk to hit several query terms, otherwise one generic
-            // term floods RRF with equally-scored chunks; an explicit keyword search keeps 1.
-            int minTermHits = query.strategy() == SearchStrategy.HYBRID
-                    ? properties.getKeywordMinTermHits()
-                    : 1;
-            keywordCandidates = searchRepository.keywordSearch(
-                    query, properties.getCandidateLimit(), minTermHits);
-        }
+        RouteOutcome outcome = executeRoutes(query);
+        List<SearchCandidate> vectorCandidates = outcome.vectorCandidates();
+        List<SearchCandidate> keywordCandidates = outcome.keywordCandidates();
+        boolean degraded = outcome.degraded();
+        String degradedReason = outcome.degradedReason();
 
         String normalizedQuery = SectionTitleMatcher.normalizeQuestion(query.query());
         RerankProperties rerankConfig = properties.getRerank();
@@ -108,9 +133,10 @@ public class SearchService {
                 .map(result -> toResponse(result, rerankEnabled ? result.rerankScore() : null))
                 .toList();
 
-        // The decision is made only here, from the vector route's cosine scores. It is not exposed
-        // as a request field and is never delegated to a tool description or a prompt.
-        AbstainDecision decision = abstainGuard.decide(vectorCandidates, query.strategy().usesVector());
+        // When hybrid search degrades to keyword-only, there is no cosine evidence; do not abstain
+        // solely for missing vector scores.
+        boolean hasVectorEvidence = query.strategy().usesVector() && !degraded;
+        AbstainDecision decision = abstainGuard.decide(vectorCandidates, hasVectorEvidence);
 
         final List<SearchResultItem> results;
         final String message;
@@ -118,7 +144,7 @@ public class SearchService {
             results = mapped;
             message = null;
         } else {
-            // A keyword-only request has no cosine evidence. It must still never return
+            // A keyword-only or degraded request has no cosine evidence. It must still never return
             // "results=[] and message=null"; an empty result is honestly reported as NO_MATCH.
             decision = decision.abstained() ? decision : decision.withReason(AbstainReason.NO_MATCH);
             results = List.of();
@@ -127,16 +153,137 @@ public class SearchService {
 
         long tookMs = Math.max(0L, (System.nanoTime() - startedAt) / 1_000_000L);
         log.info("search completed strategy={} chunkStrategy={} mode={} topK={} rerank={} results={} "
-                        + "abstained={} reason={} topScore={} candidateCount={} tookMs={}",
+                        + "abstained={} reason={} topScore={} candidateCount={} degraded={} degradedReason={} tookMs={}",
                 query.strategy().apiValue(), query.chunkStrategy().dbValue(), query.versionMode(),
                 query.topK(), rerankEnabled, results.size(), decision.abstained(), decision.reason(),
-                decision.topScore(), decision.candidateCount(), tookMs);
+                decision.topScore(), decision.candidateCount(), degraded, degradedReason, tookMs);
 
         return new SearchResponse(query.query(), query.asOf(),
                 query.chunkStrategy().dbValue(), query.strategy().apiValue(), tookMs,
-                results, List.of(), decision.abstained(),
+                results, decision.abstained(),
                 decision.abstained() ? decision.reason().name() : null,
-                message, diagnostics(decision));
+                message, diagnostics(decision), degraded, degradedReason);
+    }
+
+    private RouteOutcome executeRoutes(SearchQuery query) {
+        int limit = properties.getCandidateLimit();
+        if (query.strategy() == SearchStrategy.VECTOR) {
+            float[] queryVector = embedQuery(query.query());
+            List<SearchCandidate> vector = searchRepository.vectorSearch(query, queryVector, limit);
+            return new RouteOutcome(vector, List.of(), false, null);
+        }
+        if (query.strategy() == SearchStrategy.KEYWORD) {
+            List<SearchCandidate> keyword = searchRepository.keywordSearch(query, limit, 1);
+            return new RouteOutcome(List.of(), keyword, false, null);
+        }
+
+        // HYBRID: run vector and keyword routes concurrently with independent timeouts.
+        int hybridMinTermHits = properties.getKeywordMinTermHits();
+        CompletableFuture<List<SearchCandidate>> vectorFuture = CompletableFuture.supplyAsync(() -> {
+            float[] queryVector = embedQuery(query.query());
+            return searchRepository.vectorSearch(query, queryVector, limit);
+        }, routeExecutor);
+
+        CompletableFuture<List<SearchCandidate>> keywordFuture = CompletableFuture.supplyAsync(
+                () -> searchRepository.keywordSearch(query, limit, hybridMinTermHits),
+                routeExecutor);
+
+        List<SearchCandidate> vectorCandidates = List.of();
+        boolean degraded = false;
+        String degradedReason = null;
+
+        try {
+            vectorCandidates = vectorFuture.get(properties.getVectorTimeoutMs(), TimeUnit.MILLISECONDS);
+        } catch (TimeoutException ex) {
+            vectorFuture.cancel(true);
+            if (!properties.isVectorFallbackEnabled()) {
+                keywordFuture.cancel(true);
+                throw ApiException.embeddingTimeout("向量检索超时");
+            }
+            degraded = true;
+            degradedReason = "VECTOR_TIMEOUT";
+            recordDegradation(degradedReason, ex);
+        } catch (ExecutionException ex) {
+            Throwable cause = ex.getCause();
+            if (!properties.isVectorFallbackEnabled()) {
+                keywordFuture.cancel(true);
+                rethrowUnchecked(cause);
+            }
+            degraded = true;
+            degradedReason = classifyVectorFailure(cause);
+            recordDegradation(degradedReason, cause);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            vectorFuture.cancel(true);
+            degraded = true;
+            degradedReason = "VECTOR_INTERRUPTED";
+            recordDegradation(degradedReason, ex);
+        }
+
+        List<SearchCandidate> keywordCandidates = awaitKeyword(keywordFuture);
+
+        // If hybrid degraded to keyword-only and the stricter hybrid minTermHits returned nothing,
+        // relax to minTermHits=1 so pg_trgm fallback keeps recall comparable to explicit keyword mode.
+        if (degraded && keywordCandidates.isEmpty() && hybridMinTermHits > 1) {
+            keywordCandidates = searchRepository.keywordSearch(query, limit, 1);
+        }
+
+        return new RouteOutcome(vectorCandidates, keywordCandidates, degraded, degradedReason);
+    }
+
+    private List<SearchCandidate> awaitKeyword(CompletableFuture<List<SearchCandidate>> keywordFuture) {
+        try {
+            return keywordFuture.get(properties.getKeywordTimeoutMs(), TimeUnit.MILLISECONDS);
+        } catch (TimeoutException ex) {
+            keywordFuture.cancel(true);
+            log.warn("search keyword route timed out after {}ms", properties.getKeywordTimeoutMs());
+            return List.of();
+        } catch (ExecutionException ex) {
+            rethrowUnchecked(ex.getCause());
+            return List.of();
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            keywordFuture.cancel(true);
+            return List.of();
+        }
+    }
+
+    private void recordDegradation(String reason, Throwable cause) {
+        log.warn("search vector route degraded to pg_trgm keyword fallback reason={} timeoutMs={} cause={}",
+                reason, properties.getVectorTimeoutMs(),
+                cause == null ? "unknown" : cause.getClass().getSimpleName());
+        if (meterRegistry != null) {
+            meterRegistry.counter("rag.search.degraded", "reason", reason).increment();
+        }
+    }
+
+    private static String classifyVectorFailure(Throwable cause) {
+        if (cause instanceof ApiException apiEx) {
+            if (apiEx.errorCode() == ErrorCode.EMBEDDING_TIMEOUT) {
+                return "VECTOR_TIMEOUT";
+            }
+            if (apiEx.errorCode() == ErrorCode.EMBEDDING_UNAVAILABLE) {
+                return "EMBEDDING_UNAVAILABLE";
+            }
+        }
+        return "VECTOR_ERROR";
+    }
+
+    private static void rethrowUnchecked(Throwable cause) {
+        if (cause instanceof RuntimeException runtimeEx) {
+            throw runtimeEx;
+        }
+        if (cause instanceof Error error) {
+            throw error;
+        }
+        throw ApiException.dbUnavailable();
+    }
+
+    private record RouteOutcome(
+            List<SearchCandidate> vectorCandidates,
+            List<SearchCandidate> keywordCandidates,
+            boolean degraded,
+            String degradedReason) {
     }
 
     private AbstainDiagnostics diagnostics(AbstainDecision decision) {

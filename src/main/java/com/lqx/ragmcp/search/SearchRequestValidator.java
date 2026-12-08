@@ -67,8 +67,34 @@ public final class SearchRequestValidator {
         SearchVersionMode versionMode =
                 SearchVersionMode.forRequest(asOf, includeSuperseded, today);
 
+        String tenantId = request.tenantId() == null ? null : request.tenantId().trim();
+        if (tenantId != null && tenantId.isEmpty()) {
+            tenantId = null;
+        }
+        if (tenantId != null && tenantId.length() > 100) {
+            throw ApiException.validationField("tenantId", "tenantId 不能超过 100 字符");
+        }
+        List<String> visibilityScopes = parseVisibilityScopes(request.visibilityScopes());
+
         return new SearchQuery(query, topK, docIds, version, asOf, includeSuperseded,
-                versionMode, chunkStrategy, strategy);
+                versionMode, chunkStrategy, strategy, tenantId, visibilityScopes);
+    }
+
+    private static List<String> parseVisibilityScopes(List<String> raw) {
+        if (raw == null || raw.isEmpty()) {
+            return List.of();
+        }
+        Set<String> unique = new LinkedHashSet<>();
+        for (String item : raw) {
+            if (item == null) {
+                continue;
+            }
+            String trimmed = item.trim();
+            if (!trimmed.isEmpty()) {
+                unique.add(trimmed);
+            }
+        }
+        return List.copyOf(unique);
     }
 
     private static List<UUID> parseDocIds(List<String> rawDocIds) {

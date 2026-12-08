@@ -51,7 +51,9 @@ public class DocumentController {
             @RequestParam(name = "authorityLevel", required = false) String authorityLevel,
             @RequestParam(name = "scope", required = false) String scope,
             @RequestParam(name = "supersedesDocId", required = false) String supersedesDocId,
-            @RequestParam(name = "chunkStrategies", required = false) List<String> chunkStrategies) {
+            @RequestParam(name = "chunkStrategies", required = false) List<String> chunkStrategies,
+            @RequestParam(name = "tenantId", required = false) String tenantId,
+            @RequestParam(name = "visibilityScope", required = false) List<String> visibilityScope) {
 
         UploadMetadata metadata = new UploadMetadata(
                 title,
@@ -62,7 +64,9 @@ public class DocumentController {
                 authorityLevel,
                 scope,
                 parseUuid(supersedesDocId, "supersedesDocId"),
-                ChunkStrategies.parse(chunkStrategies));
+                ChunkStrategies.parse(chunkStrategies),
+                tenantId,
+                visibilityScope);
 
         UploadResult result = documentService.upload(file, metadata);
         UploadResponse body = DocumentApiMapper.toUploadResponse(result);

@@ -52,7 +52,7 @@ class SearchServiceTest {
         when(repository.keywordSearch(any(), anyInt(), anyInt())).thenReturn(List.of(candidate));
 
         SearchResponse response = service.search(new SearchRequest(
-                "关键词", 5, null, null, "2026-11-09", null, null, "keyword", true), TODAY);
+                "关键词", 5, null, null, "2026-11-09", null, null, "keyword"), TODAY);
 
         verify(queryEmbeddingService, never()).embedQuery(any());
         assertThat(response.strategy()).isEqualTo("keyword");
@@ -61,7 +61,7 @@ class SearchServiceTest {
         assertThat(response.results().get(0).content()).hasSize(2001).endsWith("…");
         assertThat(response.results().get(0).score()).isCloseTo(1.0d / 61.0d,
                 org.assertj.core.api.Assertions.within(1e-12));
-        assertThat(response.conflicts()).isEmpty();
+        assertThat(response.degraded()).isFalse();
         assertThat(response.abstained()).isFalse();
         assertThat(response.diagnostics().reason()).isEqualTo("NONE");
         assertResponseContract(response);
@@ -123,7 +123,7 @@ class SearchServiceTest {
         when(repository.keywordSearch(any(), anyInt(), anyInt())).thenReturn(List.of(b));
 
         SearchResponse response = service.search(new SearchRequest(
-                "q", 5, null, null, "2026-11-09", null, null, "hybrid", null), TODAY);
+                "q", 5, null, null, "2026-11-09", null, null, "hybrid"), TODAY);
 
         verify(repository).vectorSearch(any(), any(), anyInt());
         verify(repository).keywordSearch(any(), anyInt(), anyInt());
@@ -156,7 +156,7 @@ class SearchServiceTest {
 
         SearchResponse response = service.search(new SearchRequest(
                 "高血压的诊断流程是什么？", 5, null, null, "2026-11-09",
-                null, null, "hybrid", null), TODAY);
+                null, null, "hybrid"), TODAY);
 
         assertThat(response.results()).extracting(SearchResultItem::clauseId)
                 .containsExactly("4.2.2", "4.3");
@@ -250,7 +250,7 @@ class SearchServiceTest {
         when(repository.keywordSearch(any(), anyInt(), anyInt())).thenReturn(List.of());
 
         SearchResponse response = service.search(new SearchRequest(
-                "zzz-not-in-kb", 5, null, null, "2026-11-09", null, null, "keyword", null), TODAY);
+                "zzz-not-in-kb", 5, null, null, "2026-11-09", null, null, "keyword"), TODAY);
 
         assertThat(response.results()).isEmpty();
         assertThat(response.abstained()).isTrue();
@@ -265,7 +265,7 @@ class SearchServiceTest {
     void noResponseEverHasEmptyResultsAndEmptyMessage() {
         List<SearchResponse> responses = new ArrayList<>();
         responses.add(service.search(new SearchRequest(
-                "zzz", 5, null, null, "2026-11-09", null, null, "keyword", null), TODAY));
+                "zzz", 5, null, null, "2026-11-09", null, null, "keyword"), TODAY));
 
         when(queryEmbeddingService.dimension()).thenReturn(1024);
         when(queryEmbeddingService.embedQuery(any())).thenReturn(unitVector());
@@ -335,6 +335,52 @@ class SearchServiceTest {
                 result -> assertThat(result.rerankScore()).isNull());
     }
 
+    @Test
+    void hybridDegradesToKeywordWhenVectorRouteTimesOut() {
+        properties.setVectorTimeoutMs(80L);
+        when(queryEmbeddingService.dimension()).thenReturn(1024);
+        when(queryEmbeddingService.embedQuery(any())).thenAnswer(invocation -> {
+            Thread.sleep(500L);
+            return unitVector();
+        });
+        SearchCandidate kw = candidate(
+                "00000000-0000-0000-0000-000000000009",
+                "00000000-0000-0000-0000-000000000109", "4.2.1", "4.2.1 诊断标准", 0,
+                "诊室血压≥140/90 mmHg 可诊断高血压。", 0.65);
+        when(repository.keywordSearch(any(), anyInt(), anyInt())).thenReturn(List.of(kw));
+
+        SearchResponse response = service.search(new SearchRequest(
+                "诊室血压诊断标准", 5, null, null, "2026-11-09", null, null, "hybrid"), TODAY);
+
+        assertThat(response.degraded()).isTrue();
+        assertThat(response.degradedReason()).isEqualTo("VECTOR_TIMEOUT");
+        assertThat(response.abstained()).isFalse();
+        assertThat(response.results()).hasSize(1);
+        assertThat(response.results().get(0).chunkId()).isEqualTo(kw.chunkId().toString());
+        assertResponseContract(response);
+    }
+
+    @Test
+    void hybridDegradesToKeywordWhenOllamaDisconnects() {
+        when(queryEmbeddingService.embedQuery(any()))
+                .thenThrow(ApiException.embeddingUnavailable("connection refused"));
+        SearchCandidate kw = candidate(
+                "00000000-0000-0000-0000-000000000010",
+                "00000000-0000-0000-0000-000000000110", "5.2", "5.2 降压目标", 0,
+                "一般高血压患者降压目标为 <140/90 mmHg。", 0.72);
+        when(repository.keywordSearch(any(), anyInt(), anyInt())).thenReturn(List.of(kw));
+
+        SearchResponse response = service.search(new SearchRequest(
+                "降压目标", 5, null, null, "2026-11-09", null, null, "hybrid"), TODAY);
+
+        assertThat(response.degraded()).isTrue();
+        assertThat(response.degradedReason()).isEqualTo("EMBEDDING_UNAVAILABLE");
+        assertThat(response.abstained()).isFalse();
+        assertThat(response.results()).hasSize(1);
+        assertThat(response.results().get(0).content()).contains("140/90");
+        assertResponseContract(response);
+    }
+
     /**
      * Phase 7 contract: an empty result set is never paired with an empty message.
      */
@@ -390,7 +436,7 @@ class SearchServiceTest {
 
     private SearchRequest vectorRequest(String query) {
         return new SearchRequest(query, 5, null, null, "2026-11-09",
-                null, null, "vector", null);
+                null, null, "vector");
     }
 
     private static float[] unitVector() {

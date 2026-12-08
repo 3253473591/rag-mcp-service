@@ -124,7 +124,7 @@ class EvalServiceTest {
                 0.55d, 0.63d, 8, 0.02d, true,
                 abstained ? abstainReason : "NONE", List.of());
         return new SearchResponse(request.query(), LocalDate.parse(request.asOf()),
-                request.chunkStrategy(), request.strategy(), 1L, results, List.of(),
+                request.chunkStrategy(), request.strategy(), 1L, results,
                 abstained, abstainReason, message, diagnostics);
     }
 

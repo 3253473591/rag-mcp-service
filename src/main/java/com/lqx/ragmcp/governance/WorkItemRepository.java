@@ -30,7 +30,7 @@ public class WorkItemRepository {
 
     private static final String MANDATE_COLUMNS = """
             id, work_item_id, requester, allowed_tools, allowed_doc_ids, max_top_k,
-            status, expires_at
+            status, expires_at, max_uses, use_count, bound_subject
             """;
 
     private static final TypeReference<List<String>> STRING_LIST = new TypeReference<>() {
@@ -129,9 +129,9 @@ public class WorkItemRepository {
         jdbc.update("""
                         INSERT INTO mandate
                           (id, work_item_id, requester, allowed_tools, allowed_doc_ids,
-                           max_top_k, status, expires_at)
+                           max_top_k, status, expires_at, max_uses, use_count, bound_subject)
                         VALUES
-                          (?::uuid, ?::uuid, ?, ?::jsonb, ?::jsonb, ?, ?, ?::timestamptz)
+                          (?::uuid, ?::uuid, ?, ?::jsonb, ?::jsonb, ?, ?, ?::timestamptz, ?, ?, ?)
                         """,
                 mandate.id().toString(),
                 mandate.workItemId().toString(),
@@ -140,7 +140,29 @@ public class WorkItemRepository {
                 docIdsToJson(mandate.allowedDocIds()),
                 mandate.maxTopK(),
                 mandate.status(),
-                mandate.expiresAt().toString());
+                mandate.expiresAt().toString(),
+                mandate.maxUses(),
+                mandate.useCount(),
+                mandate.boundSubject());
+    }
+
+    /**
+     * Atomically consumes one use of the mandate. Race-safe under READ COMMITTED: concurrent
+     * replay attempts with the same {@code mandateId} can succeed at most {@code max_uses} times.
+     *
+     * @return 1 when consumed, 0 when exhausted, expired, revoked or subject-mismatched
+     */
+    public int consumeMandateUse(UUID mandateId, String callerSubject) {
+        return jdbc.update("""
+                        UPDATE mandate
+                        SET use_count = use_count + 1
+                        WHERE id = ?::uuid
+                          AND status = 'ACTIVE'
+                          AND expires_at > now()
+                          AND use_count < max_uses
+                          AND (bound_subject IS NULL OR bound_subject = ?)
+                        """,
+                mandateId.toString(), callerSubject);
     }
 
     private RowMapper<WorkItemRecord> workItemMapper() {
@@ -175,7 +197,10 @@ public class WorkItemRepository {
                 readUuidList(rs.getString("allowed_doc_ids")),
                 rs.getInt("max_top_k"),
                 rs.getString("status"),
-                rs.getObject("expires_at", OffsetDateTime.class));
+                rs.getObject("expires_at", OffsetDateTime.class),
+                rs.getInt("max_uses"),
+                rs.getInt("use_count"),
+                rs.getString("bound_subject"));
     }
 
     private List<String> readStringList(String rawJson) {

@@ -98,7 +98,10 @@ public class WorkItemService {
                 decision.allowedDocIds(),
                 decision.maxTopK(),
                 MandateRecord.STATUS_ACTIVE,
-                decision.expiresAt());
+                decision.expiresAt(),
+                decision.maxUses(),
+                0,
+                decision.boundSubject());
         try {
             repository.insertMandate(mandate);
         } catch (DuplicateKeyException ex) {
@@ -160,7 +163,9 @@ public class WorkItemService {
                 request.isAllowedDocIdsProvided(),
                 request.getAllowedDocIds(),
                 request.getMaxTopK(),
-                request.getReason());
+                request.getReason(),
+                request.getMaxUses(),
+                request.getBoundSubject());
     }
 
     private static String requiredText(String raw, String field, String message) {

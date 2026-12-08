@@ -19,9 +19,25 @@ public record SearchResponse(
         String strategy,
         long tookMs,
         List<SearchResultItem> results,
-        List<Object> conflicts,
         boolean abstained,
         String abstainReason,
         String message,
-        AbstainDiagnostics diagnostics) {
+        AbstainDiagnostics diagnostics,
+        boolean degraded,
+        String degradedReason) {
+
+    /** Convenience constructor for non-degraded responses. */
+    public SearchResponse(String query,
+                          LocalDate asOf,
+                          String chunkStrategy,
+                          String strategy,
+                          long tookMs,
+                          List<SearchResultItem> results,
+                          boolean abstained,
+                          String abstainReason,
+                          String message,
+                          AbstainDiagnostics diagnostics) {
+        this(query, asOf, chunkStrategy, strategy, tookMs, results,
+                abstained, abstainReason, message, diagnostics, false, null);
+    }
 }

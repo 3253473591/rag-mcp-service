@@ -16,5 +16,21 @@ public record UploadMetadata(
         String authorityLevel,
         String scope,
         UUID supersedesDocId,
-        List<ChunkStrategy> chunkStrategies) {
+        List<ChunkStrategy> chunkStrategies,
+        String tenantId,
+        List<String> visibilityScope) {
+
+    /** Convenience constructor defaulting ACL fields to null (normalized to default/public). */
+    public UploadMetadata(String title,
+                          String docKey,
+                          String version,
+                          LocalDate effectiveFrom,
+                          LocalDate effectiveTo,
+                          String authorityLevel,
+                          String scope,
+                          UUID supersedesDocId,
+                          List<ChunkStrategy> chunkStrategies) {
+        this(title, docKey, version, effectiveFrom, effectiveTo, authorityLevel, scope,
+                supersedesDocId, chunkStrategies, null, null);
+    }
 }

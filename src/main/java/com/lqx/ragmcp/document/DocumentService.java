@@ -216,7 +216,9 @@ public class DocumentService {
                 null,
                 documentMetadata,
                 OffsetDateTime.now(),
-                null);
+                null,
+                metadata.tenantId(),
+                metadata.visibilityScope());
         repository.insertDocument(record);
         repository.insertChunks(buildChunkInserts(docId, record, flattened, vectors));
         DocumentRecord stored = repository.findById(docId).orElse(record);
@@ -311,8 +313,34 @@ public class DocumentService {
                         "带 supersedesDocId 时 docKey、version、effectiveFrom 必填");
             }
         }
+        String tenantId = source.tenantId() == null || source.tenantId().isBlank()
+                ? DocumentRecord.DEFAULT_TENANT_ID
+                : source.tenantId().trim();
+        if (tenantId.length() > 100) {
+            throw ApiException.validationField("tenantId", "tenantId 不能超过 100 字符");
+        }
+        List<String> visibilityScope = normalizeVisibilityScope(source.visibilityScope());
         return new UploadMetadata(title, docKey, version, effectiveFrom, effectiveTo,
-                authorityLevel, scope, source.supersedesDocId(), strategies);
+                authorityLevel, scope, source.supersedesDocId(), strategies, tenantId, visibilityScope);
+    }
+
+    private static List<String> normalizeVisibilityScope(List<String> raw) {
+        if (raw == null || raw.isEmpty()) {
+            return DocumentRecord.DEFAULT_VISIBILITY_SCOPE;
+        }
+        java.util.LinkedHashSet<String> normalized = new java.util.LinkedHashSet<>();
+        for (String entry : raw) {
+            if (entry == null) {
+                continue;
+            }
+            for (String part : entry.split(",")) {
+                String trimmed = part.trim();
+                if (!trimmed.isEmpty()) {
+                    normalized.add(trimmed);
+                }
+            }
+        }
+        return normalized.isEmpty() ? DocumentRecord.DEFAULT_VISIBILITY_SCOPE : List.copyOf(normalized);
     }
 
     private void validateVersionRules(UploadMetadata metadata) {

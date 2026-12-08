@@ -13,5 +13,16 @@ public record ApprovalRequest(
         boolean allowedDocIdsProvided,
         List<String> allowedDocIds,
         Integer maxTopK,
-        String reason) {
+        String reason,
+        Integer maxUses,
+        String boundSubject) {
+
+    public ApprovalRequest(Integer ttlSeconds,
+                           List<String> allowedTools,
+                           boolean allowedDocIdsProvided,
+                           List<String> allowedDocIds,
+                           Integer maxTopK,
+                           String reason) {
+        this(ttlSeconds, allowedTools, allowedDocIdsProvided, allowedDocIds, maxTopK, reason, null, null);
+    }
 }

@@ -2,6 +2,7 @@ package com.lqx.ragmcp.document;
 
 import com.lqx.ragmcp.chunk.ChunkStrategy;
 import com.lqx.ragmcp.chunk.PreparedChunk;
+import com.lqx.ragmcp.search.DocumentFilterSql;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -24,7 +25,7 @@ public class DocumentRepository {
     private static final String DOC_COLUMNS = """
             id, doc_key, title, source_type, source_uri, checksum, version, embedding_model,
             effective_from, effective_to, status, supersedes_doc_id, authority_level, scope,
-            topic_key, metadata, created_at, updated_at
+            topic_key, metadata, created_at, updated_at, tenant_id, visibility_scope
             """;
 
     private static final LocalDate OPEN_ENDED = LocalDate.of(9999, 12, 31);
@@ -81,9 +82,9 @@ public class DocumentRepository {
                         INSERT INTO kb_document
                           (id, doc_key, title, source_type, source_uri, checksum, version, embedding_model,
                            effective_from, effective_to, status, supersedes_doc_id, authority_level, scope,
-                           topic_key, metadata)
+                           topic_key, metadata, tenant_id, visibility_scope)
                         VALUES
-                          (?::uuid, ?, ?, ?, ?, ?, ?, ?, ?::date, ?::date, ?, ?::uuid, ?, ?, ?, ?::jsonb)
+                          (?::uuid, ?, ?, ?, ?, ?, ?, ?, ?::date, ?::date, ?, ?::uuid, ?, ?, ?, ?::jsonb, ?, ?::text[])
                         """,
                 document.id().toString(),
                 document.docKey(),
@@ -100,7 +101,9 @@ public class DocumentRepository {
                 document.authorityLevel(),
                 document.scope(),
                 document.topicKey(),
-                document.metadataJson());
+                document.metadataJson(),
+                document.tenantId(),
+                DocumentFilterSql.toPgTextArrayLiteral(document.visibilityScope()));
     }
 
     public void insertChunks(List<ChunkInsert> chunks) {
@@ -208,7 +211,29 @@ public class DocumentRepository {
                 rs.getString("topic_key"),
                 rs.getString("metadata"),
                 rs.getObject("created_at", OffsetDateTime.class),
-                rs.getObject("updated_at", OffsetDateTime.class));
+                rs.getObject("updated_at", OffsetDateTime.class),
+                rs.getString("tenant_id"),
+                readTextArray(rs.getArray("visibility_scope")));
+    }
+
+    private static List<String> readTextArray(java.sql.Array sqlArray) throws SQLException {
+        if (sqlArray == null) {
+            return DocumentRecord.DEFAULT_VISIBILITY_SCOPE;
+        }
+        Object raw = sqlArray.getArray();
+        if (raw instanceof String[] values) {
+            return List.of(values);
+        }
+        if (raw instanceof Object[] values) {
+            List<String> list = new ArrayList<>(values.length);
+            for (Object item : values) {
+                if (item != null) {
+                    list.add(item.toString());
+                }
+            }
+            return list.isEmpty() ? DocumentRecord.DEFAULT_VISIBILITY_SCOPE : List.copyOf(list);
+        }
+        return DocumentRecord.DEFAULT_VISIBILITY_SCOPE;
     }
 
     static String toVectorLiteral(float[] vector) {

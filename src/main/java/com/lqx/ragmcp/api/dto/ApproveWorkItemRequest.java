@@ -23,6 +23,8 @@ public class ApproveWorkItemRequest {
     private String reason;
     private List<String> allowedDocIds;
     private boolean allowedDocIdsProvided;
+    private Integer maxUses;
+    private String boundSubject;
 
     public Integer getTtlSeconds() {
         return ttlSeconds;
@@ -70,5 +72,21 @@ public class ApproveWorkItemRequest {
     @JsonIgnore
     public boolean isAllowedDocIdsProvided() {
         return allowedDocIdsProvided;
+    }
+
+    public Integer getMaxUses() {
+        return maxUses;
+    }
+
+    public void setMaxUses(Integer maxUses) {
+        this.maxUses = maxUses;
+    }
+
+    public String getBoundSubject() {
+        return boundSubject;
+    }
+
+    public void setBoundSubject(String boundSubject) {
+        this.boundSubject = boundSubject;
     }
 }

@@ -49,8 +49,7 @@ public class EvalService {
                         asOf,
                         includeSuperseded,
                         chunkStrategy.dbValue(),
-                        "hybrid",
-                        false);
+                        "hybrid");
                 SearchResponse response = searchService.search(request);
                 double latencyMs = elapsedMs(startedAt);
                 List<SearchResultItem> results = response.results() == null

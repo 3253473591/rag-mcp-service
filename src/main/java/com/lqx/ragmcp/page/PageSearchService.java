@@ -84,7 +84,7 @@ public class PageSearchService {
         // needs them to be absent so it applies its documented defaults.
         return new SearchRequest(request.query(), request.topK(), request.docIds(),
                 request.version(), request.asOf(), request.includeSuperseded(),
-                null, null, null);
+                null, null);
     }
 
     private PageSearchResult toResult(PageCandidate page) {

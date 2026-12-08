@@ -21,5 +21,18 @@ public record SearchRequest(
         Boolean includeSuperseded,
         String chunkStrategy,
         String strategy,
-        Boolean detectConflicts) {
+        String tenantId,
+        List<String> visibilityScopes) {
+
+    /** Convenience constructor for callers without explicit ACL filters. */
+    public SearchRequest(String query,
+                         Integer topK,
+                         List<String> docIds,
+                         String version,
+                         String asOf,
+                         Boolean includeSuperseded,
+                         String chunkStrategy,
+                         String strategy) {
+        this(query, topK, docIds, version, asOf, includeSuperseded, chunkStrategy, strategy, null, null);
+    }
 }
